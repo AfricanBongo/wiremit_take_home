@@ -1,0 +1,19 @@
+## In order to maintain 48x48 touch target
+``` dart
+ThemeData(
+  materialTapTargetSize: MaterialTapTargetSize.padded,
+)
+```
+
+## Idea for card show details
+- When show details is pressed let's have an animation play to change out the dots for the actual card numbers
+- A fade-in animation for the CVV to appear on the right-side of the card number with the lab
+- Labels appear above each detail using a slide-in animation, e.g. 'Card number', 'Cardholder name', 'Expiry date', they should have caption 2 font style
+
+## Ideas for Flow B
+- Make sure to show cancel dialog when a user tries to cancel the verification process
+
+## Guidelines used for adding to Wallet
+### Add to Apple Wallet
+- Using the official badge from Apple
+- In dark mode make sure to apply the border stroke as instructed by the guidelines

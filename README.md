@@ -2,16 +2,5 @@
 
 Wiremit Take-Home Practical for Mobile Developer Role
 
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## UX Rationale
+- Applied Gestalt principles of proximity, similarity and common region on the dashboard screen so that sections with similar information clearly show relation and differentiation, e.g. the "verify identity to unlock card" notification card was moved into the container with the bank card, it shows relation to the card instead of it being isolated as shown in the wireframe, and the bank card section appears above the fold so users will still see the notification
