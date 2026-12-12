@@ -10,3 +10,7 @@
 
 ### 12/12/26 1.03PM
 - Intentionally leave out success state from activity list tile so that only non-success states are presented, it reduces cognitive overload and makes for a clearer UI.
+
+### 12/12/26 6.27PM
+- Automated the completion of Flow B screens in Figma using the screens I designed myself as well as the design system I setup as context and guardrails.
+- Did this as it is faster since the wireframes where already designed and I myself setup initial designs that AI can easily pick up on.

@@ -1,7 +1,13 @@
 # AI Usage Log
-- No AI tools used
-- If tool used format to add with:
+- OpenCode, Claude models and Copilot Auto-completion for boilerplate code generation
+- Figma AI for screen creation automation
+
+Format:
 
 ```markdown
-[Timestamp] - Which tool or model was used, for what, and what was changed
+## Focus area, e.g. Design, Flow A, Flow B, Tests, (group all logs entries under a similar focus area)
+- Which tool or model was used, for what, and what was changed
 ```
+
+## Theme / Design Tokens
+- Claude (OpenCode) — translated Figma design-token exports into the `common_ui` theme package: color tokens, typography tokens, spacing tokens, semantic palette, color/text `ThemeExtension`s, and exhaustive light/dark `ThemeData` in `common_theme.dart`.
