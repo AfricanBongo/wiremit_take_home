@@ -10,9 +10,9 @@ class SettingsDaoSpImpl implements SettingsDao {
   Future<SharedPreferences> get _preferences async =>
       await SharedPreferences.getInstance();
 
-  final StreamController<SettingsDto> _updateController = StreamController<SettingsDto>.broadcast();
+  final StreamController<SettingsDto?> _updateController = StreamController<SettingsDto?>.broadcast();
 
-  Future<SettingsDto> _readFromPrefs() async {
+  Future<SettingsDto?> _readFromPrefs() async {
     final prefs = await _preferences;
     return SettingsDto(
       cardInWallet: prefs.getBool('cardInWallet') ?? false,
@@ -22,8 +22,10 @@ class SettingsDaoSpImpl implements SettingsDao {
   }
 
   @override
-  Stream<SettingsDto> get settings async* {
-    // Always emit the current stored value first
+  Stream<SettingsDto?> get settings async* {
+    // Always emit null at first
+    yield null;
+    // Always emit the current stored value
     yield await _readFromPrefs();
     // Then forward any future updates
     yield* _updateController.stream;

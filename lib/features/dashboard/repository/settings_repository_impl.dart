@@ -11,8 +11,10 @@ class SettingsRepositoryImpl implements SettingsRepository {
   SettingsRepositoryImpl(this._settingsDao);
 
   @override
-  Stream<SettingsModel> get settings =>
-      _settingsDao.settings.map((SettingsMapper.toModel));
+  Stream<SettingsModel?> get settings =>
+      _settingsDao.settings.map((dto) {
+        return dto != null ? SettingsMapper.toModel(dto) : null;
+      });
 
   @override
   Future<void> updateSettings(SettingsModel settings) =>
