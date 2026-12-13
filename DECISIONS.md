@@ -14,3 +14,7 @@
 ### 12/12/26 6.27PM
 - Automated the completion of Flow B screens in Figma using the screens I designed myself as well as the design system I setup as context and guardrails.
 - Did this as it is faster since the wireframes where already designed and I myself setup initial designs that AI can easily pick up on.
+
+### 12/12/26 11:37AM
+- Move the all dimension tokens into one file, since they are not so many no need for separate for
+tokens related to dimensions, e.g. border radii, spacing
