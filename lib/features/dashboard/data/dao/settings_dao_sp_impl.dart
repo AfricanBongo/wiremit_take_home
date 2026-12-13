@@ -38,4 +38,9 @@ class SettingsDaoSpImpl implements SettingsDao {
 
     _updateController.add(settings);
   }
+
+  @disposeMethod
+  void dispose() {
+    _updateController.close();
+  }
 }
