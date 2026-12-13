@@ -11,3 +11,9 @@ Format:
 
 ## Theme / Design Tokens
 - Claude (OpenCode) — translated Figma design-token exports into the `common_ui` theme package: color tokens, typography tokens, spacing tokens, semantic palette, color/text `ThemeExtension`s, and exhaustive light/dark `ThemeData` in `common_theme.dart`.
+
+## Mock Data
+- Claude (OpenCode) — generated seeded `customer_data.json` with 1,000 activity records using Shona, Ndebele, Greek and British names.
+
+## Domain Models
+- Claude (OpenCode) — generated `CardModel`, `SettingsModel` and `UserModel` following the pattern I established in `ActivityItemModel`.

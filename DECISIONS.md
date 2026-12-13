@@ -22,3 +22,18 @@ tokens related to dimensions, e.g. border radii, spacing
 ### 13/12/26 1:38PM
 - Build the components as I build the screens, that way I can see they actually look in the screens they are being used for,
 and I can maximise and getting more done instead of focusing on building every possible component at one go.
+
+### 13/12/26 3:15PM
+- Mock activity uses round cashout-friendly amounts, 
+a Pareto recipient distribution (~5 core family at ~50% of transactions, ~15 extended at ~30%, ~80 occasional at ~20%), 
+and only one pending transaction (the most recent) since older ones would have settled. 
+The 50 cents in the $1,240.50 balance comes from a single $150.50 deposit, realistic from FX conversion or platform fees.
+
+### 13/12/26 10:12PM
+- Use SharedPreferences to persistence for variables like 'balance hidden', and 'is card in wallet',
+I chose this because it's a very simple setup and does not complicate things.
+
+### 13/12/26 10:45PM
+- Use a stream for the settings, i.e. balance hidden, card in wallet, so that the latest updates
+can be subscribed to without having to do another call. No need to do this for the user and activity
+since that data never changes.
