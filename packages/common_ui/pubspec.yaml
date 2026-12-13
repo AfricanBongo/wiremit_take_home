@@ -11,6 +11,7 @@ dependencies:
   cupertino_ui: ^1.1.8
   flutter:
     sdk: flutter
+  intl: ^0.20.3
   material_ui: ^1.13.0
 
 dev_dependencies:
@@ -38,6 +39,6 @@ flutter:
   fonts:
     - family: Poppins
       fonts:
-        - asset: fonts/Poppins-Regular.ttf
-        - asset: fonts/Poppins-Medium.ttf
-        - asset: fonts/Poppins-SemiBold.ttf
+        - asset: assets/fonts/poppins/Poppins-Regular.ttf
+        - asset: assets/fonts/poppins/Poppins-Medium.ttf
+        - asset: assets/fonts/poppins/Poppins-SemiBold.ttf
