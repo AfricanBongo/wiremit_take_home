@@ -17,3 +17,9 @@ ThemeData(
 ### Add to Apple Wallet
 - Using the official badge from Apple
 - In dark mode make sure to apply the border stroke as instructed by the guidelines
+
+## When running the project
+- Add to a step to run this
+``` dart
+dart run build_runner build
+```

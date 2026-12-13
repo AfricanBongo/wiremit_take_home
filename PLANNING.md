@@ -152,9 +152,9 @@ after the customer holds the pose, and add a debug option to make a check fail.
 
 ## Design
 ### Tasks
-- [] Create type scale
-- [] Create palette
-- [] Create remaining design tokens
+- [x] Create type scale
+- [x] Create palette
+- [x] Create remaining design tokens
 - [] Build a small component library in its own Dart package inside your repository (for example
 packages/wm_ui): buttons, wallet button, amount display, status chip, card tile, list row, segmented control,
 code input, camera frame and step indicator. All of them must read from your tokens.
