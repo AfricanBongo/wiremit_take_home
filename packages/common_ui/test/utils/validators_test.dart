@@ -8,39 +8,24 @@ void main() {
         expect(OtpValidator.validate('123456'), isNull);
       });
 
-      test('throws InvalidOtpException for code shorter than 6 digits', () {
-        expect(
-          () => OtpValidator.validate('12345'),
-          throwsA(isA<InvalidOtpException>()),
-        );
+      test('returns error for code shorter than 6 digits', () {
+        expect(OtpValidator.validate('12345'), isNotNull);
       });
 
-      test('throws InvalidOtpException for code longer than 6 digits', () {
-        expect(
-          () => OtpValidator.validate('1234567'),
-          throwsA(isA<InvalidOtpException>()),
-        );
+      test('returns error for code longer than 6 digits', () {
+        expect(OtpValidator.validate('1234567'), isNotNull);
       });
 
-      test('throws InvalidOtpException for non-numeric code', () {
-        expect(
-          () => OtpValidator.validate('12345a'),
-          throwsA(isA<InvalidOtpException>()),
-        );
+      test('returns error for non-numeric code', () {
+        expect(OtpValidator.validate('12345a'), 'Code must be numeric');
       });
 
-      test('throws InvalidOtpException for empty string', () {
-        expect(
-          () => OtpValidator.validate(''),
-          throwsA(isA<InvalidOtpException>()),
-        );
+      test('returns error for empty string', () {
+        expect(OtpValidator.validate(''), isNotNull);
       });
 
-      test('throws OtpFailureException for failure code 000000', () {
-        expect(
-          () => OtpValidator.validate('000000'),
-          throwsA(isA<OtpFailureException>()),
-        );
+      test('returns failure message for code 000000', () {
+        expect(OtpValidator.validate('000000'), contains('failed'));
       });
 
       test('accepts 000001', () {
@@ -107,27 +92,26 @@ void main() {
       );
     });
 
-    test('throws InvalidFileException for file over 5 MB', () {
-      expect(
-        () => FileValidator.validate(
-          fileName: 'photo.jpg',
-          sizeInBytes: 5 * 1024 * 1024 + 1,
-        ),
-        throwsA(isA<InvalidFileException>()),
+    test('returns error for file over 5 MB', () {
+      final result = FileValidator.validate(
+        fileName: 'photo.jpg',
+        sizeInBytes: 5 * 1024 * 1024 + 1,
       );
+      expect(result, contains('5 MB'));
     });
 
-    test('throws InvalidFileException for unsupported extension', () {
-      expect(
-        () => FileValidator.validate(fileName: 'doc.gif', sizeInBytes: 100),
-        throwsA(isA<InvalidFileException>()),
+    test('returns error for unsupported extension', () {
+      final result = FileValidator.validate(
+        fileName: 'doc.gif',
+        sizeInBytes: 100,
       );
+      expect(result, isNotNull);
     });
 
-    test('throws InvalidFileException for HEIC format', () {
+    test('returns error for HEIC format', () {
       expect(
-        () => FileValidator.validate(fileName: 'photo.heic', sizeInBytes: 100),
-        throwsA(isA<InvalidFileException>()),
+        FileValidator.validate(fileName: 'photo.heic', sizeInBytes: 100),
+        isNotNull,
       );
     });
 
@@ -138,14 +122,12 @@ void main() {
       );
     });
 
-    test('throws for extension before checking size', () {
-      expect(
-        () => FileValidator.validate(
-          fileName: 'photo.gif',
-          sizeInBytes: 10 * 1024 * 1024,
-        ),
-        throwsA(isA<InvalidFileException>()),
+    test('checks extension before size', () {
+      final result = FileValidator.validate(
+        fileName: 'photo.gif',
+        sizeInBytes: 10 * 1024 * 1024,
       );
+      expect(result, contains('Allowed types'));
     });
   });
 }
