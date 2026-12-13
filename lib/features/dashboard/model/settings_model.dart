@@ -1,4 +1,6 @@
-class SettingsModel {
+import 'package:equatable/equatable.dart';
+
+class SettingsModel with Equatable{
   final bool cardInWallet;
   final IdentityStatus identityStatus;
   final bool balanceHidden;
@@ -20,6 +22,13 @@ class SettingsModel {
       balanceHidden: balanceHidden ?? this.balanceHidden,
     );
   }
+
+  @override
+  List<Object?> get props => [
+    cardInWallet,
+    identityStatus,
+    balanceHidden,
+  ];
 }
 
 enum IdentityStatus {

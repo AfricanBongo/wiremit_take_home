@@ -1,6 +1,7 @@
 import 'package:common_ui/utils/formatters.dart';
+import 'package:equatable/equatable.dart';
 
-class CardModel {
+class CardModel with Equatable{
   final String cardNumber;
   final CardType type;
   final String cvv;
@@ -25,6 +26,15 @@ class CardModel {
       CardFormatter.formatExpiry(expiryMonth, expiryYear);
 
   String get last4 => cardNumber.substring(cardNumber.length - 4);
+
+  @override
+  List<Object?> get props => [
+    cardNumber,
+    type,
+    cvv,
+    expiryMonth,
+    expiryYear,
+  ];
 }
 
 enum CardType {

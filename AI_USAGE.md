@@ -15,5 +15,6 @@ Format:
 ## Mock Data
 - Claude (OpenCode) — generated seeded `customer_data.json` with 1,000 activity records using Shona, Ndebele, Greek and British names.
 
-## Domain Models
+## Data, Domain, and Repository Layers
 - Claude (OpenCode) — generated `CardModel`, `SettingsModel` and `UserModel` following the pattern I established in `ActivityItemModel`.
+- Claude (OpenCode) — rewrote `SettingsDaoSpImpl` to use `async*` stream so late subscribers always receive the current value before future updates.

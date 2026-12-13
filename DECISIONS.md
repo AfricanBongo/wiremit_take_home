@@ -37,3 +37,8 @@ I chose this because it's a very simple setup and does not complicate things.
 - Use a stream for the settings, i.e. balance hidden, card in wallet, so that the latest updates
 can be subscribed to without having to do another call. No need to do this for the user and activity
 since that data never changes.
+
+### 13/12/26 11:59PM
+- Decided to use Equatable mixin for all the models that touch blocs, this makes it easier for
+new values to be compared to old ones and for Blocs to watch for new changes and send out new states, 
+even if they are the same state.

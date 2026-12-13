@@ -1,6 +1,7 @@
 import 'package:common_ui/utils/formatters.dart';
+import 'package:equatable/equatable.dart';
 
-class ActivityItemModel {
+class ActivityItemModel with Equatable {
   final String transactionId;
   final String firstName;
   final String lastName;
@@ -30,6 +31,17 @@ class ActivityItemModel {
       DateTimeFormatter.formatActivity(
         time,
       );
+
+  @override
+  List<Object?> get props => [
+    transactionId,
+    firstName,
+    lastName,
+    amount,
+    transactionType,
+    status,
+    time,
+  ];
 
 }
 

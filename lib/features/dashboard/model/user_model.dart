@@ -1,8 +1,9 @@
 import 'package:common_ui/utils/formatters.dart';
+import 'package:equatable/equatable.dart';
 import 'card_model.dart';
 import 'activity_item_model.dart';
 
-class UserModel {
+class UserModel with Equatable {
   final String id;
   final String firstName;
   final String lastName;
@@ -30,4 +31,15 @@ class UserModel {
   String get maskedPhone => PhoneFormatter.mask(phone);
 
   String get greeting => GreetingFormatter.greeting();
+
+  @override
+  List<Object?> get props => [
+    id,
+    firstName,
+    lastName,
+    phone,
+    balance,
+    card,
+    activity,
+  ];
 }
