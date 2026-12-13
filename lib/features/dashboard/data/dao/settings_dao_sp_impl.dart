@@ -10,26 +10,23 @@ class SettingsDaoSpImpl implements SettingsDao {
   Future<SharedPreferences> get _preferences async =>
       await SharedPreferences.getInstance();
 
-  final StreamController<SettingsDto> _settingsController = StreamController<SettingsDto>();
+  final StreamController<SettingsDto> _updateController = StreamController<SettingsDto>.broadcast();
+
+  Future<SettingsDto> _readFromPrefs() async {
+    final prefs = await _preferences;
+    return SettingsDto(
+      cardInWallet: prefs.getBool('cardInWallet') ?? false,
+      identityStatus: prefs.getString('identityStatus') ?? 'notStarted',
+      balanceHidden: prefs.getBool('balanceHidden') ?? false,
+    );
+  }
 
   @override
-  Stream<SettingsDto> get settings => _settingsController.stream;
-
-  /// Implementation of the Settings Dao that uses Shared Preferences to persist information on device
-  SettingsDaoSpImpl() {
-    _preferences.then((prefs) {
-      final cardInWallet = prefs.getBool('cardInWallet') ?? false;
-      final identityStatus = prefs.getString('identityStatus') ?? 'unverified';
-      final balanceHidden = prefs.getBool('balanceHidden') ?? false;
-
-      final event = SettingsDto(
-        cardInWallet: cardInWallet,
-        identityStatus: identityStatus,
-        balanceHidden: balanceHidden,
-      );
-
-      _settingsController.add(event);
-    });
+  Stream<SettingsDto> get settings async* {
+    // Always emit the current stored value first
+    yield await _readFromPrefs();
+    // Then forward any future updates
+    yield* _updateController.stream;
   }
 
   @override
@@ -39,7 +36,6 @@ class SettingsDaoSpImpl implements SettingsDao {
     await prefs.setString('identityStatus', settings.identityStatus);
     await prefs.setBool('balanceHidden', settings.balanceHidden);
 
-    // Push event to stream to update settings
-    _settingsController.add(settings);
+    _updateController.add(settings);
   }
 }
