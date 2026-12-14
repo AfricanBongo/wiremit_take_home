@@ -18,3 +18,6 @@ Format:
 ## Data, Domain, and Repository Layers
 - Claude (OpenCode) — generated `CardModel`, `SettingsModel` and `UserModel` following the pattern I established in `ActivityItemModel`.
 - Claude (OpenCode) — rewrote `SettingsDaoSpImpl` to use `async*` stream so late subscribers always receive the current value before future updates.
+
+## Icons
+- GPT-6.2 Sol (OpenCode) renamed the Phosphor SVGs and built and exported `CommonIcon` and `CommonIcons` using my guidance and template code.
