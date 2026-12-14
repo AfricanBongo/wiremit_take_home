@@ -9,10 +9,13 @@ part 'user_event.dart';
 
 part 'user_state.dart';
 
-@injectable
+@lazySingleton
 class UserBloc extends Bloc<UserEvent, UserState> {
   final UserRepository _repository;
 
+  /// Manage the business logic surrounding a user's information
+  /// This is Bloc is a lazy singleton so that we do not keep refetching data
+  /// unless the user manually requests for it.
   UserBloc(this._repository) : super(UserInitial()) {
     on<UserRequested>(_onUserRequested);
     on<UserFailureForced>(_onUserFailureForced);
@@ -35,10 +38,13 @@ class UserBloc extends Bloc<UserEvent, UserState> {
     UserEvent event,
     Emitter<UserState> emit,
   ) async {
-    emit(
-      UserLoadFailure(
-        'We encountered an error while loading your data. Please try again later.',
-      ),
-    );
+    emit(UserLoadInProgress());
+    await Future.delayed(Duration(seconds: 5), () {
+      emit(
+        UserLoadFailure(
+          'We encountered an error while loading your data. Please try again later.',
+        ),
+      );
+    });
   }
 }

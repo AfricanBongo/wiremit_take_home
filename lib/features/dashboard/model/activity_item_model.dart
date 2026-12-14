@@ -10,7 +10,6 @@ class ActivityItemModel with Equatable {
   final TransactionStatus status;
   final DateTime time;
 
-
   const ActivityItemModel({
     required this.transactionId,
     required this.firstName,
@@ -21,16 +20,12 @@ class ActivityItemModel with Equatable {
     required this.time,
   });
 
-  String get formattedAmount =>
-    CurrencyFormatter.format(
-      amount,
-      isNegative: transactionType == TransactionType.transfer,
-    );
-
-  String get formattedTime =>
-      DateTimeFormatter.formatActivity(
-        time,
+  String get formattedAmount => CurrencyFormatter.format(
+        amount,
+        isNegative: transactionType == TransactionType.transfer,
       );
+
+  String get formattedTime => DateTimeFormatter.toStringFromNow(time);
 
   @override
   List<Object?> get props => [

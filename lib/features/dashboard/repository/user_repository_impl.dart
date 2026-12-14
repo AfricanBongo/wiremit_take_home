@@ -12,7 +12,7 @@ class UserRepositoryImpl implements UserRepository {
 
   @override
   Future<UserModel> getUser() {
-    return Future.delayed(Duration(seconds: 8), () async {
+    return Future.delayed(Duration(seconds: 5), () async {
       final dto = await _userDao.getUser();
       final model = UserMapper.toModel(dto);
       return model;

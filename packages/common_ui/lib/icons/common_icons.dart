@@ -2,10 +2,13 @@
 enum CommonIcons {
   arrowClockwise('arrow-clockwise.svg'),
   arrowDown('arrow-down.svg'),
+  arrowDownLeft('arrow-down-left.svg'),
   arrowLeft('arrow-left.svg'),
   arrowsLeftRight('arrows-left-right.svg'),
   arrowUp('arrow-up.svg'),
+  arrowUpRight('arrow-up-right.svg'),
   bell('bell.svg'),
+  bugBeetle('bug-beetle.svg'),
   cardholder('cardholder.svg'),
   check('check.svg'),
   clockCounterClockwise('clock-counter-clockwise.svg'),
