@@ -13,7 +13,8 @@ class CurrencyFormatter {
     }
 
     if (amount < 100) {
-      final formatted = isNegative ? '-0.$amount' : '0.$amount';
+      final cents = amount.toString().padLeft(2, '0');
+      final formatted = isNegative ? '-0.$cents' : '0.$cents';
       return 'USD $formatted';
     }
 
@@ -55,17 +56,12 @@ class CardFormatter {
   }
 }
 
-class PhoneException implements Exception {
-  final String message;
-  PhoneException(this.message);
-}
-
 class PhoneFormatter {
   /// Masks a phone number keeping first 4 and last 4: `+263 77 *** 4567`
   /// In the case we are only supporting Zimbabwean numbers according to the practical test
   static String mask(String phone) {
     final digits = phone.replaceAll(RegExp(r'\D'), '');
-    if (digits.length != 12) throw PhoneException('Phone number must have 12 digits: $phone');
+    if (digits.length != 12) return 'Phone number must have 12 digits: $phone';
     final countryCode = digits.substring(0, 3);
     final firstDigits = digits.substring(3, 5);
     final suffix = digits.substring(digits.length - 4);
@@ -82,7 +78,7 @@ class PhoneFormatter {
 
 class DateTimeFormatter {
   /// Returns `Today, 08:12` or `Yesterday, 14:30` or `12 Dec, 08:12`
-  static String formatActivity(DateTime date, {DateTime? now}) {
+  static String toStringFromNow(DateTime date, {DateTime? now}) {
     final today = now ?? DateTime.now();
     final d = DateTime(date.year, date.month, date.day);
     final t = DateTime(today.year, today.month, today.day);
@@ -97,11 +93,21 @@ class DateTimeFormatter {
 class NameFormatter {
   /// Returns initials from a full name: `Rudo Moyo` → `RM`
   static String initials(String fullName) {
-    final parts = fullName.trim().split(RegExp(r'\s+'));
+    final parts = _stripIntoParts(fullName);
     if (parts.isEmpty || parts.first.isEmpty) return '';
     if (parts.length == 1) return parts[0][0].toUpperCase();
     return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
   }
+
+  static String firstNameLastNameInitial(String fullName) {
+    final parts = _stripIntoParts(fullName);
+    if (parts.isEmpty || parts.first.isEmpty) return '';
+    if (parts.length == 1) return parts[0][0].toUpperCase();
+    return '${parts.first} ${parts.last[0].toUpperCase()}';
+  }
+
+  static List<String> _stripIntoParts(String value) =>
+      value.trim().split(RegExp(r'\s+'));
 }
 
 class GreetingFormatter {

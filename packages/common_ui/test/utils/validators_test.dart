@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../../lib/utils/validators.dart';
+
+import 'package:common_ui/utils/validators.dart';
 
 void main() {
   group('OtpValidator', () {
@@ -9,11 +10,11 @@ void main() {
       });
 
       test('returns error for code shorter than 6 digits', () {
-        expect(OtpValidator.validate('12345'), isNotNull);
+        expect(OtpValidator.validate('12345'), 'Code must be 6 digits');
       });
 
       test('returns error for code longer than 6 digits', () {
-        expect(OtpValidator.validate('1234567'), isNotNull);
+        expect(OtpValidator.validate('1234567'), 'Code must be 6 digits');
       });
 
       test('returns error for non-numeric code', () {
@@ -21,11 +22,27 @@ void main() {
       });
 
       test('returns error for empty string', () {
-        expect(OtpValidator.validate(''), isNotNull);
+        expect(OtpValidator.validate(''), 'Code must be 6 digits');
       });
 
       test('returns failure message for code 000000', () {
-        expect(OtpValidator.validate('000000'), contains('failed'));
+        expect(
+          OtpValidator.validate('000000'),
+          'Verification failed. Please try again',
+        );
+      });
+
+      test('rejects whitespace and punctuation without trimming', () {
+        for (final code in [
+          ' 12345',
+          '12345 ',
+          '12345\n',
+          '+12345',
+          '12.345',
+        ]) {
+          expect(OtpValidator.validate(code), 'Code must be numeric');
+        }
+        expect(OtpValidator.validate(' 123456 '), 'Code must be 6 digits');
       });
 
       test('accepts 000001', () {
@@ -87,7 +104,10 @@ void main() {
 
     test('accepts file at exactly 5 MB', () {
       expect(
-        FileValidator.validate(fileName: 'photo.jpg', sizeInBytes: 5 * 1024 * 1024),
+        FileValidator.validate(
+          fileName: 'photo.jpg',
+          sizeInBytes: 5 * 1024 * 1024,
+        ),
         isNull,
       );
     });
@@ -97,7 +117,7 @@ void main() {
         fileName: 'photo.jpg',
         sizeInBytes: 5 * 1024 * 1024 + 1,
       );
-      expect(result, contains('5 MB'));
+      expect(result, 'File must be under 5 MB');
     });
 
     test('returns error for unsupported extension', () {
@@ -105,13 +125,16 @@ void main() {
         fileName: 'doc.gif',
         sizeInBytes: 100,
       );
-      expect(result, isNotNull);
+      expect(
+        result,
+        'File type not allowed. Allowed types: jpg, jpeg, png, pdf',
+      );
     });
 
     test('returns error for HEIC format', () {
       expect(
         FileValidator.validate(fileName: 'photo.heic', sizeInBytes: 100),
-        isNotNull,
+        'File type not allowed. Allowed types: jpg, jpeg, png, pdf',
       );
     });
 
@@ -122,12 +145,36 @@ void main() {
       );
     });
 
+    test('accepts mixed-case extensions and multiple dots', () {
+      for (final extension in ['JpG', 'JpEg', 'PnG', 'PdF']) {
+        expect(
+          FileValidator.validate(
+            fileName: 'identity.front.$extension',
+            sizeInBytes: 5 * 1024 * 1024 - 1,
+          ),
+          isNull,
+        );
+      }
+    });
+
+    test('rejects missing, empty, or disguised extensions', () {
+      for (final name in ['', 'photo', 'photo.', 'photo.jpg.exe']) {
+        expect(
+          FileValidator.validate(fileName: name, sizeInBytes: 100),
+          'File type not allowed. Allowed types: jpg, jpeg, png, pdf',
+        );
+      }
+    });
+
     test('checks extension before size', () {
       final result = FileValidator.validate(
         fileName: 'photo.gif',
         sizeInBytes: 10 * 1024 * 1024,
       );
-      expect(result, contains('Allowed types'));
+      expect(
+        result,
+        'File type not allowed. Allowed types: jpg, jpeg, png, pdf',
+      );
     });
   });
 }

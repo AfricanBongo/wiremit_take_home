@@ -9,6 +9,26 @@ void main() {
 
     test('formats zero', () {
       expect(CurrencyFormatter.format(0), 'USD 0.00');
+      expect(CurrencyFormatter.format(0, isNegative: true), 'USD 0.00');
+    });
+
+    test('pads cents and handles the one-dollar boundary', () {
+      expect(CurrencyFormatter.format(1), 'USD 0.01');
+      expect(CurrencyFormatter.format(5), 'USD 0.05');
+      expect(CurrencyFormatter.format(10), 'USD 0.10');
+      expect(CurrencyFormatter.format(99), 'USD 0.99');
+      expect(CurrencyFormatter.format(100), 'USD 1.00');
+      expect(CurrencyFormatter.format(101), 'USD 1.01');
+      expect(CurrencyFormatter.format(100000), 'USD 1,000.00');
+    });
+
+    test('formats outgoing amounts with a negative sign', () {
+      expect(CurrencyFormatter.format(5, isNegative: true), 'USD -0.05');
+      expect(CurrencyFormatter.format(99, isNegative: true), 'USD -0.99');
+      expect(
+        CurrencyFormatter.format(124050, isNegative: true),
+        'USD -1,240.50',
+      );
     });
 
     test('formats amount under 1000 without comma', () {
@@ -21,6 +41,10 @@ void main() {
 
     test('throws ArgumentError on formatting negative amount', () {
       expect(() => CurrencyFormatter.format(-5000), throwsArgumentError);
+      expect(
+        () => CurrencyFormatter.format(-1, isNegative: true),
+        throwsArgumentError,
+      );
     });
   });
 
@@ -28,6 +52,7 @@ void main() {
     group('maskNumber', () {
       test('masks with last 4 digits', () {
         expect(CardFormatter.maskNumber('4417'), '•••• •••• •••• 4417');
+        expect(CardFormatter.maskNumber('0001'), '•••• •••• •••• 0001');
       });
     });
 
@@ -49,6 +74,16 @@ void main() {
       test('handles shorter number', () {
         expect(CardFormatter.formatFull('12345678'), '1234 5678');
       });
+
+      test('strips separators and keeps an incomplete final group', () {
+        expect(CardFormatter.formatFull('1234-5678-901'), '1234 5678 901');
+        expect(CardFormatter.formatFull('123'), '123');
+      });
+
+      test('returns empty when there are no digits', () {
+        expect(CardFormatter.formatFull(''), '');
+        expect(CardFormatter.formatFull('abc -'), '');
+      });
     });
 
     group('formatExpiry', () {
@@ -63,6 +98,12 @@ void main() {
       test('handles double-digit month', () {
         expect(CardFormatter.formatExpiry(12, 2025), '12/25');
       });
+
+      test('pads the year and accepts a two-digit year', () {
+        expect(CardFormatter.formatExpiry(8, 2000), '08/00');
+        expect(CardFormatter.formatExpiry(8, 2009), '08/09');
+        expect(CardFormatter.formatExpiry(8, 29), '08/29');
+      });
     });
   });
 
@@ -75,16 +116,17 @@ void main() {
       expect(PhoneFormatter.mask('+263 77 456 4567'), '+263 77 *** 4567');
     });
 
-    test('throws PhoneException if number is too short', () {
-      final number = '12345';
-      expect(() => PhoneFormatter.mask(number), throwsA(isA<PhoneException>()));
+    test('returns an error unless the stripped number has 12 digits', () {
+      for (final number in ['', '12345', '26377456456', '2637745645678']) {
+        expect(
+          PhoneFormatter.mask(number),
+          'Phone number must have 12 digits: $number',
+        );
+      }
     });
 
-    test('throws exceptions if number is too long', () {
-      expect(
-        () => PhoneFormatter.mask('1829318293892232'),
-        throwsA(isA<PhoneException>()),
-      );
+    test('strips punctuation and preserves leading zeros in the suffix', () {
+      expect(PhoneFormatter.mask('+263 (77) 456-0001'), '+263 77 *** 0001');
     });
   });
 
@@ -93,25 +135,52 @@ void main() {
 
     test('shows Today for same day', () {
       final date = DateTime(2026, 12, 13, 8, 12);
-      expect(DateTimeFormatter.formatActivity(date, now: now), 'Today, 08:12');
+      expect(DateTimeFormatter.toStringFromNow(date, now: now), 'Today, 08:12');
     });
 
     test('shows Yesterday', () {
       final date = DateTime(2026, 12, 12, 14, 30);
       expect(
-        DateTimeFormatter.formatActivity(date, now: now),
+        DateTimeFormatter.toStringFromNow(date, now: now),
         'Yesterday, 14:30',
       );
     });
 
     test('shows date for older entries', () {
       final date = DateTime(2026, 12, 10, 9, 5);
-      expect(DateTimeFormatter.formatActivity(date, now: now), '10 Dec, 09:05');
+      expect(DateTimeFormatter.toStringFromNow(date, now: now), '10 Dec, 09:05');
     });
 
     test('pads hour and minute', () {
       final date = DateTime(2026, 11, 5, 3, 7);
-      expect(DateTimeFormatter.formatActivity(date, now: now), '05 Nov, 03:07');
+      expect(DateTimeFormatter.toStringFromNow(date, now: now), '05 Nov, 03:07');
+    });
+
+    test('recognizes yesterday across a year boundary', () {
+      expect(
+        DateTimeFormatter.toStringFromNow(
+          DateTime(2025, 12, 31, 23, 59),
+          now: DateTime(2026, 1, 1, 0, 1),
+        ),
+        'Yesterday, 23:59',
+      );
+    });
+
+    test('recognizes yesterday across a leap-day boundary', () {
+      expect(
+        DateTimeFormatter.toStringFromNow(
+          DateTime(2024, 2, 29, 12),
+          now: DateTime(2024, 3, 1),
+        ),
+        'Yesterday, 12:00',
+      );
+    });
+
+    test('uses a date for future entries', () {
+      expect(
+        DateTimeFormatter.toStringFromNow(DateTime(2026, 12, 14), now: now),
+        '14 Dec, 00:00',
+      );
     });
   });
 
@@ -134,10 +203,52 @@ void main() {
 
     test('handles extra whitespace', () {
       expect(NameFormatter.initials('  Rudo   Moyo  '), 'RM');
+      expect(NameFormatter.initials(' \t\n '), '');
+      expect(NameFormatter.initials('rudo\tmoyo'), 'RM');
+    });
+
+    group('firstNameLastNameInitial', () {
+      test('keeps the first name and uppercases the last initial', () {
+        expect(NameFormatter.firstNameLastNameInitial('Rudo Moyo'), 'Rudo M');
+        expect(
+          NameFormatter.firstNameLastNameInitial('tariro M sibanda'),
+          'tariro S',
+        );
+      });
+
+      test('returns an uppercase initial for a single name', () {
+        expect(NameFormatter.firstNameLastNameInitial('rudo'), 'R');
+      });
+
+      test('returns empty for blank names', () {
+        expect(NameFormatter.firstNameLastNameInitial(''), '');
+        expect(NameFormatter.firstNameLastNameInitial(' \t\n '), '');
+      });
+
+      test('normalizes surrounding and repeated whitespace', () {
+        expect(
+          NameFormatter.firstNameLastNameInitial('  Rudo \t\n Moyo  '),
+          'Rudo M',
+        );
+      });
     });
   });
 
   group('GreetingFormatter', () {
+    test('handles the minute before each greeting transition', () {
+      expect(
+        GreetingFormatter.greeting(now: DateTime(2026, 12, 13, 11, 59)),
+        'Good morning',
+      );
+      expect(
+        GreetingFormatter.greeting(now: DateTime(2026, 12, 13, 16, 59)),
+        'Good afternoon',
+      );
+      expect(
+        GreetingFormatter.greeting(now: DateTime(2026, 12, 13, 23, 59)),
+        'Good evening',
+      );
+    });
     test('returns Good morning before noon', () {
       expect(
         GreetingFormatter.greeting(now: DateTime(2026, 12, 13, 8, 0)),
