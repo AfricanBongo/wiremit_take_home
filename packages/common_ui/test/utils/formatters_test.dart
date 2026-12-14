@@ -22,12 +22,12 @@ void main() {
       expect(CurrencyFormatter.format(100000), 'USD 1,000.00');
     });
 
-    test('formats outgoing amounts with a negative sign', () {
-      expect(CurrencyFormatter.format(5, isNegative: true), 'USD -0.05');
-      expect(CurrencyFormatter.format(99, isNegative: true), 'USD -0.99');
+    test('prefixes USD with a negative sign for outgoing amounts', () {
+      expect(CurrencyFormatter.format(5, isNegative: true), '-USD 0.05');
+      expect(CurrencyFormatter.format(99, isNegative: true), '-USD 0.99');
       expect(
         CurrencyFormatter.format(124050, isNegative: true),
-        'USD -1,240.50',
+        '-USD 1,240.50',
       );
     });
 

@@ -1,7 +1,7 @@
 import 'package:intl/intl.dart';
 
 class CurrencyFormatter {
-  /// Formats an integer as `USD 1,240.50`
+  /// Formats an integer as `USD 1,240.50` or `-USD 1,240.50`.
   /// [amount] - The amount in cents
   static String format(int amount, {bool isNegative = false}) {
     if (amount < 0) {
@@ -12,10 +12,10 @@ class CurrencyFormatter {
       return 'USD 0.00';
     }
 
+    final prefix = isNegative ? '-USD' : 'USD';
     if (amount < 100) {
       final cents = amount.toString().padLeft(2, '0');
-      final formatted = isNegative ? '-0.$cents' : '0.$cents';
-      return 'USD $formatted';
+      return '$prefix 0.$cents';
     }
 
     final whole = amount.toString().substring(0, amount.toString().length - 2);
@@ -28,8 +28,7 @@ class CurrencyFormatter {
       buffer.write(whole[i]);
     }
 
-    final formatted = isNegative ? '-${buffer.toString()}' : buffer.toString();
-    return 'USD $formatted.$cents';
+    return '$prefix $buffer.$cents';
   }
 }
 
