@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../dto/settings_dto.dart';
 import 'settings_dao.dart';
 
-@Injectable(as: SettingsDao)
+@LazySingleton(as: SettingsDao)
 class SettingsDaoSpImpl implements SettingsDao {
   Future<SharedPreferences> get _preferences async =>
       await SharedPreferences.getInstance();
@@ -41,6 +41,7 @@ class SettingsDaoSpImpl implements SettingsDao {
     _updateController.add(settings);
   }
 
+  @override
   @disposeMethod
   void dispose() {
     _updateController.close();
