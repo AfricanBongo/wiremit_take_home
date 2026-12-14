@@ -103,6 +103,7 @@ class CommonTheme with ChangeNotifier {
     splashColor: _lightColors.primarySoft,
     highlightColor: _lightColors.primarySoft,
     unselectedWidgetColor: _lightColors.foregroundSubtle,
+    splashFactory: NoSplash.splashFactory,
     colorScheme: ColorScheme.light(
       primary: _lightColors.primary,
       onPrimary: _lightColors.onPrimary,
@@ -151,17 +152,6 @@ class CommonTheme with ChangeNotifier {
     bottomAppBarTheme: BottomAppBarThemeData(
       color: _lightColors.background,
       surfaceTintColor: Colors.transparent,
-    ),
-    bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      backgroundColor: _lightColors.background,
-      selectedItemColor: _lightColors.primary,
-      unselectedItemColor: _lightColors.foregroundMuted,
-      selectedLabelStyle: CommonTypography.caption2.copyWith(
-        color: _lightColors.primary,
-      ),
-      unselectedLabelStyle: CommonTypography.caption2.copyWith(
-        color: _lightColors.foregroundMuted,
-      ),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: _lightColors.background,
@@ -502,6 +492,7 @@ class CommonTheme with ChangeNotifier {
     splashColor: _darkColors.primarySoft,
     highlightColor: _darkColors.primarySoft,
     unselectedWidgetColor: _darkColors.foregroundSubtle,
+    splashFactory: NoSplash.splashFactory,
     colorScheme: ColorScheme.dark(
       primary: _darkColors.primary,
       onPrimary: _darkColors.onPrimary,
@@ -550,17 +541,6 @@ class CommonTheme with ChangeNotifier {
     bottomAppBarTheme: BottomAppBarThemeData(
       color: _darkColors.background,
       surfaceTintColor: Colors.transparent,
-    ),
-    bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      backgroundColor: _darkColors.background,
-      selectedItemColor: _darkColors.primary,
-      unselectedItemColor: _darkColors.foregroundMuted,
-      selectedLabelStyle: CommonTypography.caption2.copyWith(
-        color: _darkColors.primary,
-      ),
-      unselectedLabelStyle: CommonTypography.caption2.copyWith(
-        color: _darkColors.foregroundMuted,
-      ),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: _darkColors.background,
@@ -895,7 +875,7 @@ extension CommonThemeExtension on ThemeData {
     return extension<CommonColorsExtension>() ?? CommonTheme._lightColors;
   }
 
-  CommonTextExtension get textTheme {
+  CommonTextExtension get textStyles {
     return extension<CommonTextExtension>() ?? CommonTheme._textTheme;
   }
 }

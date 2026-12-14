@@ -11,7 +11,6 @@ class CommonTypography {
     fontStyle: FontStyle.normal,
     fontWeight: CommonFontWeight.display,
     height: CommonLineHeight.display / CommonFontSize.display,
-    letterSpacing: 1,
   );
 
   static TextStyle title = TextStyle(
@@ -21,7 +20,6 @@ class CommonTypography {
     fontStyle: FontStyle.normal,
     fontWeight: CommonFontWeight.title,
     height: CommonLineHeight.title / CommonFontSize.title,
-    letterSpacing: 1,
   );
 
   static TextStyle heading = TextStyle(
@@ -31,7 +29,6 @@ class CommonTypography {
     fontStyle: FontStyle.normal,
     fontWeight: CommonFontWeight.heading,
     height: CommonLineHeight.heading / CommonFontSize.heading,
-    letterSpacing: 1,
   );
 
   static TextStyle body1 = TextStyle(
@@ -41,7 +38,6 @@ class CommonTypography {
     fontStyle: FontStyle.normal,
     fontWeight: CommonFontWeight.body1,
     height: CommonLineHeight.body1 / CommonFontSize.body1,
-    letterSpacing: 1,
   );
 
   static TextStyle body2 = TextStyle(
@@ -51,7 +47,6 @@ class CommonTypography {
     fontStyle: FontStyle.normal,
     fontWeight: CommonFontWeight.body2,
     height: CommonLineHeight.body2 / CommonFontSize.body2,
-    letterSpacing: 1,
   );
 
   static TextStyle button = TextStyle(
@@ -61,7 +56,6 @@ class CommonTypography {
     fontStyle: FontStyle.normal,
     fontWeight: CommonFontWeight.button,
     height: CommonLineHeight.button / CommonFontSize.button,
-    letterSpacing: 1,
   );
 
   static TextStyle caption1 = TextStyle(
@@ -71,7 +65,6 @@ class CommonTypography {
     fontStyle: FontStyle.normal,
     fontWeight: CommonFontWeight.caption1,
     height: CommonLineHeight.caption1 / CommonFontSize.caption1,
-    letterSpacing: 1,
   );
 
   static TextStyle caption2 = TextStyle(
@@ -81,6 +74,5 @@ class CommonTypography {
     fontStyle: FontStyle.normal,
     fontWeight: CommonFontWeight.caption2,
     height: CommonLineHeight.caption2 / CommonFontSize.caption2,
-    letterSpacing: 1,
   );
 }

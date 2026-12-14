@@ -5,7 +5,7 @@ final class CommonFontWeight {
   static final FontWeight title = FontWeight.w600;
   static final FontWeight heading = FontWeight.w500;
   static final FontWeight body1 = FontWeight.w400;
-  static final FontWeight body2 = FontWeight.w500;
+  static final FontWeight body2 = FontWeight.w600;
   static final FontWeight button = FontWeight.w600;
   static final FontWeight caption1 = FontWeight.w400;
   static final FontWeight caption2 = FontWeight.w400;
