@@ -27,3 +27,6 @@ dart run build_runner build
 ## Commenting and coding conventions
 - I follow pragmatic coding, therefore I try to make sure variables and files are named appropriately so as to reduce comments of explanation
 - I rely a lot on code generation, (e.g. json_serializable) to reduce boilerplate code, therefore I try to make sure the code generation is setup properly and working as expected
+
+### Triggering debug mode
+- Mention they have to press the debug button in the top-right corner of the screen

@@ -9,15 +9,13 @@ Format:
 - Which tool or model was used, for what, and what was changed
 ```
 
-## Theme / Design Tokens
+## Design System
 - Claude (OpenCode) — translated Figma design-token exports into the `common_ui` theme package: color tokens, typography tokens, spacing tokens, semantic palette, color/text `ThemeExtension`s, and exhaustive light/dark `ThemeData` in `common_theme.dart`.
-
-## Mock Data
-- Claude (OpenCode) — generated seeded `customer_data.json` with 1,000 activity records using Shona, Ndebele, Greek and British names.
+- Claude (OpenCode) — built `CommonOutlineButton` and `CommonPlainButton` from my `CommonPrimaryButton` that I had created as the template, added small/regular sizing with 48px minimum touch targets.
+- GPT-6.2 Sol (OpenCode) — renamed the Phosphor SVGs and built and exported `CommonIcon` and `CommonIcons` using my guidance and template code.
+- Claude (OpenCode) — built `CommonSkeleton` loader with a 200ms fade-in reveal, `CommonAnim` design tokens, and wired skeletons into the dashboard.
 
 ## Data, Domain, and Repository Layers
+- Claude (OpenCode) — generated seeded `customer_data.json` with 1,000 activity records using Shona, Ndebele, Greek and British names.
 - Claude (OpenCode) — generated `CardModel`, `SettingsModel` and `UserModel` following the pattern I established in `ActivityItemModel`.
 - Claude (OpenCode) — rewrote `SettingsDaoSpImpl` to use `async*` stream so late subscribers always receive the current value before future updates.
-
-## Icons
-- GPT-6.2 Sol (OpenCode) renamed the Phosphor SVGs and built and exported `CommonIcon` and `CommonIcons` using my guidance and template code.
