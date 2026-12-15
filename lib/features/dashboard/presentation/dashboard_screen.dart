@@ -119,9 +119,14 @@ class DashboardScreen extends StatelessWidget implements AutoRouteWrapper {
                             'Your card',
                             style: context.theme.textStyles.heading,
                           ),
-                          CommonPlainButton(text: 'Manage', onPressed: () {
-                            context.router.push(CardDetailsRoute(user: userState.user));
-                          }),
+                          CommonPlainButton(
+                            text: 'Manage',
+                            onPressed: () {
+                              context.router.push(
+                                CardDetailsRoute(user: userState.user),
+                              );
+                            },
+                          ),
                         ],
                       )
                     else
@@ -132,18 +137,19 @@ class DashboardScreen extends StatelessWidget implements AutoRouteWrapper {
                       child: isLoading
                           ? CommonDebitCardMini.skeleton()
                           : CommonDebitCardMini(
-                              cardName:
+                              title:
                                   'Wiremit ${StringFormatter.capitalize(userState.user.card.type.name)}',
-                              last4digits: userState.user.card.last4,
-                              cardInWallet:
-                                  settingsState is SettingsLoadSuccess
+                              subtitle: '•••• ${userState.user.card.last4}',
+                              cardInWallet: settingsState is SettingsLoadSuccess
                                   ? settingsState.settings.cardInWallet
                                   : false,
-                              identityVerified:
+                              onVerifyPressed:
                                   settingsState is SettingsLoadSuccess
-                                  ? settingsState.settings.identityStatus ==
-                                        IdentityStatus.verified
-                                  : false,
+                                  ? settingsState.settings.identityStatus !=
+                                            IdentityStatus.verified
+                                        ? () {}
+                                        : null
+                                  : null,
                             ),
                     ),
 
@@ -157,10 +163,7 @@ class DashboardScreen extends StatelessWidget implements AutoRouteWrapper {
                             'Recent activity',
                             style: context.theme.textStyles.heading,
                           ),
-                          CommonPlainButton(
-                            text: 'See all',
-                            onPressed: () {},
-                          ),
+                          CommonPlainButton(text: 'See all', onPressed: () {}),
                         ],
                       )
                     else

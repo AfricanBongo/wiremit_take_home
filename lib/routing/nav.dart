@@ -7,5 +7,6 @@ class AppRouter extends RootStackRouter {
   List<AutoRoute> get routes => [
     CupertinoRoute(page: DashboardRoute.page, initial: true),
     CupertinoRoute(page: CardDetailsRoute.page),
+    CupertinoRoute(page: AddToWalletRoute.page, fullscreenDialog: true)
   ];
 }
