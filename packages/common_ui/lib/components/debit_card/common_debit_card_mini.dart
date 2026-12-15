@@ -3,14 +3,14 @@ import 'package:common_ui/components/misc/common_dashed_box_border.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
-class CommonBankCardMini extends StatelessWidget {
+class CommonDebitCardMini extends StatelessWidget {
   final String cardName;
   final String last4digits;
   final bool cardInWallet;
   final bool identityVerified;
   final bool _skeleton;
 
-  const CommonBankCardMini({
+  const CommonDebitCardMini({
     super.key,
     required this.cardName,
     required this.last4digits,
@@ -18,7 +18,7 @@ class CommonBankCardMini extends StatelessWidget {
     required this.identityVerified,
   }) : _skeleton = false;
 
-  const CommonBankCardMini.skeleton({super.key})
+  const CommonDebitCardMini.skeleton({super.key})
       : cardName = '',
         last4digits = '',
         cardInWallet = false,
