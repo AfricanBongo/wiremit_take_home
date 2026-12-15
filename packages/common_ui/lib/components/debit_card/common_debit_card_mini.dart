@@ -1,29 +1,28 @@
 import 'package:common_ui/common_ui.dart';
-import 'package:common_ui/components/misc/common_dashed_box_border.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CommonDebitCardMini extends StatelessWidget {
-  final String cardName;
-  final String last4digits;
-  final bool cardInWallet;
-  final bool identityVerified;
+  final String title;
+  final String subtitle;
+  final VoidCallback? onVerifyPressed;
+  final bool? cardInWallet;
   final bool _skeleton;
 
   const CommonDebitCardMini({
     super.key,
-    required this.cardName,
-    required this.last4digits,
-    required this.cardInWallet,
-    required this.identityVerified,
+    required this.title,
+    required this.subtitle,
+    this.onVerifyPressed,
+    this.cardInWallet,
   }) : _skeleton = false;
 
   const CommonDebitCardMini.skeleton({super.key})
-      : cardName = '',
-        last4digits = '',
-        cardInWallet = false,
-        identityVerified = true,
-        _skeleton = true;
+    : title = '',
+      subtitle = '',
+      cardInWallet = false,
+      onVerifyPressed = null,
+      _skeleton = true;
 
   @override
   Widget build(BuildContext context) {
@@ -58,9 +57,9 @@ class CommonDebitCardMini extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(cardName, style: context.theme.textStyles.body1),
+                  Text(title, style: context.theme.textStyles.body1),
                   Text(
-                    '•••• $last4digits',
+                    subtitle,
                     style: context.theme.textStyles.caption1.copyWith(
                       color: context.theme.colors.textSecondary,
                     ),
@@ -69,51 +68,28 @@ class CommonDebitCardMini extends StatelessWidget {
               ),
 
               Spacer(),
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: CommonDimens.s2,
-                  vertical: CommonDimens.s1,
-                ),
-                decoration: BoxDecoration(
-                  border: Border.all(color: context.theme.colors.border),
-                  borderRadius: CommonDimens.rFull,
-                ),
-                child: Text(
-                  cardInWallet ? 'In $googleOrAppleWallet' : 'Not in wallet',
-                  style: context.theme.textStyles.caption1.copyWith(
-                    color: context.theme.colors.textPrimary,
+
+              if (cardInWallet != null)
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: CommonDimens.s2,
+                    vertical: CommonDimens.s1,
+                  ),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: context.theme.colors.border),
+                    borderRadius: CommonDimens.rFull,
+                  ),
+                  child: Text(
+                    cardInWallet! ? 'In $googleOrAppleWallet' : 'Not in wallet',
+                    style: context.theme.textStyles.caption1.copyWith(
+                      color: context.theme.colors.textPrimary,
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
 
-          if (!identityVerified)
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: CommonDimens.s2),
-              decoration: BoxDecoration(
-                border: CommonDashedBoxBorder(
-                  color: context.theme.colors.border,
-                ),
-                borderRadius: CommonDimens.r3,
-              ),
-              child: Row(
-                children: [
-                  CommonIcon(
-                    CommonIcons.sealQuestion,
-                    color: context.theme.colors.error,
-                  ),
-                  SizedBox(width: CommonDimens.s3),
-                  Expanded(
-                    child: Text(
-                      'Verify your identity to unlock your card',
-                      style: context.theme.textStyles.caption1,
-                    ),
-                  ),
-                  CommonPlainButton(text: 'Start', onPressed: () {}),
-                ],
-              ),
-            ),
+          if (onVerifyPressed != null) CommonVerifyIdentityCard(),
         ],
       ),
     );
