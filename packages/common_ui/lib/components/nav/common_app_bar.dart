@@ -5,6 +5,10 @@ import 'package:material_ui/material_ui.dart';
 
 class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
+  final Widget? leading;
+
+  /// Callback to call when back button is pressed
+  /// This is disregarded if [leading] is not null.
   final VoidCallback? onBackPressed;
 
   /// This callback also exposes the debug button.
@@ -14,6 +18,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CommonAppBar({
     super.key,
     required this.title,
+    this.leading,
     this.onBackPressed,
     this.onDebugPressed,
   });
@@ -34,7 +39,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
           child: Container(color: Colors.transparent),
         ),
       ),
-      leading: CommonPlainButton.icon(
+      leading: leading ?? CommonPlainButton.icon(
         icon: CommonIcons.arrowLeft,
         iconColor: context.theme.colors.foregroundMuted,
         onPressed: onBackPressed ?? () => Navigator.pop(context),

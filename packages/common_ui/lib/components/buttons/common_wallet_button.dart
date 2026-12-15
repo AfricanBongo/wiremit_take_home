@@ -16,15 +16,6 @@ class CommonWalletButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (Platform.isIOS) {
-      // Using image as the svg asset has issues with rendering
-      return Image.asset(
-        _appleAsset,
-        package: 'common_ui',
-        height: 52,
-        fit: BoxFit.contain,
-      );
-    }
 
     return GestureDetector(
       onTap: onPressed,

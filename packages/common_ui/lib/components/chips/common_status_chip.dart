@@ -24,13 +24,13 @@ class CommonStatusChip extends StatelessWidget {
     final backgroundColor = status == CommonChipStatus.warning
         ? context.theme.colors.warning
         : status == CommonChipStatus.error
-        ? context.theme.colors.error
+        ? context.theme.colors.errorSoft
         : context.theme.colors.successSoft;
 
     final foregroundColor = status == CommonChipStatus.warning
         ? context.theme.colors.onWarning
         : status == CommonChipStatus.error
-        ? context.theme.colors.onError
+        ? context.theme.colors.onErrorSoft
         : context.theme.colors.onSuccessSoft;
 
     final horizontalPadding = size == CommonChipSize.regular
