@@ -126,3 +126,13 @@ class GreetingFormatter {
     return 'Good evening';
   }
 }
+
+class TimerFormatter {
+  /// Formats seconds as `m:ss`: `60` → `1:00`, `9` → `0:09`, `0` → `0:00`
+  static String formatSeconds(int seconds) {
+    if (seconds < 0) return '0:00';
+    final m = seconds ~/ 60;
+    final s = seconds % 60;
+    return '$m:${s.toString().padLeft(2, '0')}';
+  }
+}

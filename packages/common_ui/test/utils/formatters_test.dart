@@ -315,4 +315,33 @@ void main() {
       );
     });
   });
+
+  group('TimerFormatter', () {
+    test('formats full minute', () {
+      expect(TimerFormatter.formatSeconds(60), '1:00');
+    });
+
+    test('formats zero', () {
+      expect(TimerFormatter.formatSeconds(0), '0:00');
+    });
+
+    test('pads single-digit seconds', () {
+      expect(TimerFormatter.formatSeconds(9), '0:09');
+      expect(TimerFormatter.formatSeconds(1), '0:01');
+    });
+
+    test('formats double-digit seconds', () {
+      expect(TimerFormatter.formatSeconds(45), '0:45');
+    });
+
+    test('formats over a minute', () {
+      expect(TimerFormatter.formatSeconds(90), '1:30');
+      expect(TimerFormatter.formatSeconds(125), '2:05');
+    });
+
+    test('clamps negative to 0:00', () {
+      expect(TimerFormatter.formatSeconds(-1), '0:00');
+      expect(TimerFormatter.formatSeconds(-60), '0:00');
+    });
+  });
 }

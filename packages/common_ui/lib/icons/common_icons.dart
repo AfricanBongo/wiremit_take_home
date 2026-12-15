@@ -26,7 +26,8 @@ enum CommonIcons {
   user('user.svg'),
   userCircleDashed('user-circle-dashed.svg'),
   userFocus('user-focus.svg'),
-  warningCircle('warning-circle.svg');
+  warningCircle('warning-circle.svg'),
+  x('x.svg');
 
   const CommonIcons(this.fileName);
 

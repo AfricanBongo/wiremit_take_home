@@ -26,6 +26,8 @@ final class CommonPalette {
   static const disabledBorderLight = CommonColorTokens.neutral200;
   static const errorLight = CommonColorTokens.red700;
   static const onErrorLight = CommonColorTokens.neutral50;
+  static const errorSoftLight = CommonColorTokens.red100;
+  static const onErrorSoftLight = CommonColorTokens.red800;
   static const warningLight = CommonColorTokens.yellow200;
   static const onWarningLight = CommonColorTokens.neutral950;
   static const successLight = CommonColorTokens.jadeGreen700;
@@ -58,6 +60,8 @@ final class CommonPalette {
   static const disabledBorderDark = CommonColorTokens.neutral700;
   static const errorDark = CommonColorTokens.red300;
   static const onErrorDark = CommonColorTokens.neutral950;
+  static const errorSoftDark = CommonColorTokens.red900;
+  static const onErrorSoftDark = CommonColorTokens.red200;
   static const warningDark = CommonColorTokens.yellow400;
   static const onWarningDark = CommonColorTokens.neutral950;
   static const successDark = CommonColorTokens.jadeGreen300;

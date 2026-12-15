@@ -32,6 +32,8 @@ class CommonColorsExtension extends ThemeExtension<CommonColorsExtension> {
   final Color disabledBorder;
   final Color error;
   final Color onError;
+  final Color errorSoft;
+  final Color onErrorSoft;
   final Color warning;
   final Color onWarning;
   final Color success;
@@ -64,6 +66,8 @@ class CommonColorsExtension extends ThemeExtension<CommonColorsExtension> {
     required this.disabledBorder,
     required this.error,
     required this.onError,
+    required this.errorSoft,
+    required this.onErrorSoft,
     required this.warning,
     required this.onWarning,
     required this.success,
@@ -98,6 +102,8 @@ class CommonColorsExtension extends ThemeExtension<CommonColorsExtension> {
     Color? disabledBorder,
     Color? error,
     Color? onError,
+    Color? errorSoft,
+    Color? onErrorSoft,
     Color? warning,
     Color? onWarning,
     Color? success,
@@ -130,6 +136,8 @@ class CommonColorsExtension extends ThemeExtension<CommonColorsExtension> {
       disabledBorder: disabledBorder ?? this.disabledBorder,
       error: error ?? this.error,
       onError: onError ?? this.onError,
+      errorSoft: errorSoft ?? this.errorSoft,
+      onErrorSoft: onErrorSoft ?? this.onErrorSoft,
       warning: warning ?? this.warning,
       onWarning: onWarning ?? this.onWarning,
       success: success ?? this.success,
@@ -169,6 +177,8 @@ class CommonColorsExtension extends ThemeExtension<CommonColorsExtension> {
       disabledBorder: Color.lerp(disabledBorder, other.disabledBorder, t)!,
       error: Color.lerp(error, other.error, t)!,
       onError: Color.lerp(onError, other.onError, t)!,
+      errorSoft: Color.lerp(errorSoft, other.errorSoft, t)!,
+      onErrorSoft: Color.lerp(onErrorSoft, other.onErrorSoft, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
       onWarning: Color.lerp(onWarning, other.onWarning, t)!,
       success: Color.lerp(success, other.success, t)!,
