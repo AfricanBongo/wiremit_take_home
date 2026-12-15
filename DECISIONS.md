@@ -74,3 +74,8 @@
 - Using AI to generate skeleton loading animation as skeletonizer import would be against the
   dependency rule. However, using AI allows me to create a safe implementation
   simpler to that of skeletonizer whilst also making sure I disclose I used AI for this.
+
+### 15/12/26 2:01PM
+
+- Use cubit for show card details feature since there is not a lot of overhead,
+BLoC usage would lead to unnecessary boilerplate code.

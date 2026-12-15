@@ -30,3 +30,6 @@ dart run build_runner build
 
 ### Triggering debug mode
 - Mention they have to press the debug button in the top-right corner of the screen
+
+### How to handle showing card sensitive card info
+- In settingsdao we can have a 
