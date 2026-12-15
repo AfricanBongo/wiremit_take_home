@@ -35,3 +35,6 @@ jobs:
       - name: Run common_ui tests
         working-directory: packages/common_ui
         run: flutter test
+
+      - name: Run app widget tests
+        run: flutter test
