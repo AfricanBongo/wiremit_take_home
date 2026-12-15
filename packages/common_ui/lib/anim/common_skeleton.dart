@@ -6,7 +6,7 @@ import '../theme/common_theme.dart';
 /// Wraps a tree of [CommonBone] widgets with a pulsating animation.
 ///
 /// When [enabled] flips to false the skeleton fades out and the [child]
-/// fades in over [CommonAnim.skeletonReveal].
+/// fades in over [CommonAnim.defaultDuration].
 class CommonSkeleton extends StatefulWidget {
   final bool enabled;
   final Widget child;
@@ -37,11 +37,11 @@ class _CommonSkeletonState extends State<CommonSkeleton>
 
     _reveal = AnimationController(
       vsync: this,
-      duration: CommonAnim.skeletonReveal,
+      duration: CommonAnim.defaultDuration,
     );
     _revealCurved = CurvedAnimation(
       parent: _reveal,
-      curve: CommonAnim.skeletonRevealCurve,
+      curve: CommonAnim.defaultCurve,
     );
 
     if (widget.enabled) {

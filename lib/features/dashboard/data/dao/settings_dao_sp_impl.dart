@@ -5,21 +5,49 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../dto/settings_dto.dart';
 import 'settings_dao.dart';
 
+
+const cardInWalletKey = 'cardInWallet';
+const identityStatusKey = 'identityStatus';
+const balanceHiddenKey = 'balanceHidden';
+
 @LazySingleton(as: SettingsDao)
 class SettingsDaoSpImpl implements SettingsDao {
   Future<SharedPreferences> get _preferences async =>
       await SharedPreferences.getInstance();
 
-  final StreamController<SettingsDto?> _updateController = StreamController<SettingsDto?>.broadcast();
+  final StreamController<SettingsDto?> _updateController =
+      StreamController<SettingsDto?>.broadcast();
 
   Future<SettingsDto?> _readFromPrefs() async {
     final prefs = await _preferences;
+
+    bool? cardInWallet = prefs.getBool(cardInWalletKey);
+    String? identityStatus = prefs.getString(identityStatusKey);
+    bool? balanceHidden = prefs.getBool(balanceHiddenKey);
+
+    if (cardInWallet == null) {
+      prefs.setBool(cardInWalletKey, false);
+      cardInWallet = false;
+    }
+
+    if (identityStatus == null) {
+      prefs.setString(identityStatusKey, 'notStarted');
+      identityStatus = 'notStarted';
+    }
+
+    if (balanceHidden == null) {
+      prefs.setBool(balanceHiddenKey, false);
+      balanceHidden = false;
+    }
+
     return SettingsDto(
-      cardInWallet: prefs.getBool('cardInWallet') ?? false,
-      identityStatus: prefs.getString('identityStatus') ?? 'notStarted',
-      balanceHidden: prefs.getBool('balanceHidden') ?? false,
+      cardInWallet: cardInWallet,
+      identityStatus: identityStatus,
+      balanceHidden: balanceHidden,
     );
   }
+
+
 
   @override
   Stream<SettingsDto?> get settings async* {

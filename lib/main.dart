@@ -34,7 +34,7 @@ class _AppState extends State<App> {
   Widget build(BuildContext context) {
     _portraitModeOnly();
     return BlocProvider(
-      create: (_) => getIt<SettingsBloc>(),
+      create: (_) => getIt<SettingsBloc>()..add(SettingsRequested()),
       child: ChangeNotifierProvider(
         create: (_) => CommonTheme(),
         child: MaterialApp.router(
