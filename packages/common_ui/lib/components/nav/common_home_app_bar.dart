@@ -44,8 +44,6 @@ class CommonHomeAppBar extends StatelessWidget implements PreferredSizeWidget {
       scrolledUnderElevation: 0,
       backgroundColor: Colors.white.withValues(alpha: 0.1),
       surfaceTintColor: Colors.transparent,
-      animateColor: false,
-      foregroundColor: parentContext.theme.colors.textPrimary,
       flexibleSpace: ClipRect(
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),

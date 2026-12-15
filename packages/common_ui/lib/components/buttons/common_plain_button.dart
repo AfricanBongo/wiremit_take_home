@@ -12,6 +12,7 @@ class CommonPlainButton extends StatelessWidget {
   final CommonButtonSize size;
   final String? tooltip;
   final String? semanticLabel;
+  final Color? iconColor;
   final bool _iconOnly;
 
   const CommonPlainButton({
@@ -22,17 +23,19 @@ class CommonPlainButton extends StatelessWidget {
     this.size = CommonButtonSize.regular,
     this.tooltip,
     this.semanticLabel,
-  })  : _iconOnly = false;
+  }) : iconColor = null,
+       _iconOnly = false;
 
   const CommonPlainButton.icon({
     super.key,
     required this.icon,
+    this.iconColor,
     this.onPressed,
     this.size = CommonButtonSize.regular,
     this.tooltip,
     this.semanticLabel,
-  })  : text = '',
-        _iconOnly = true;
+  }) : text = '',
+       _iconOnly = true;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +65,7 @@ class CommonPlainButton extends StatelessWidget {
         style: style,
         onPressed: onPressed,
         tooltip: tooltip,
-        icon: CommonIcon(icon!, color: colors.primary),
+        icon: CommonIcon(icon!, color: iconColor ?? colors.primary),
       );
     } else if (icon != null) {
       button = TextButton.icon(

@@ -52,7 +52,7 @@ class CommonNavBar extends StatelessWidget {
           semanticsLabel: 'Go to profile screen',
         ),
       ],
-      elevation: 24,
+      elevation: 12,
       backgroundColor: context.theme.colors.background,
       selectedItemColor: context.theme.colors.primary,
       unselectedItemColor: context.theme.colors.foregroundMuted,
