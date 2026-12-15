@@ -58,7 +58,9 @@ class CommonAmountDisplay extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Available balance', style: context.theme.textStyles.body1),
+            Flexible(
+              child: Text('Available balance', style: context.theme.textStyles.body1),
+            ),
             CommonPlainButton.icon(
               icon: CommonIcons.arrowClockwise,
               onPressed: onRefreshPressed,
@@ -83,15 +85,19 @@ class CommonAmountDisplay extends StatelessWidget {
         Row(
           spacing: CommonDimens.s2,
           children: [
-            CommonPrimaryButton(
-              text: 'Send',
-              icon: CommonIcons.arrowUp,
-              onPressed: onSendPressed,
+            Flexible(
+              child: CommonPrimaryButton(
+                text: 'Send',
+                icon: CommonIcons.arrowUp,
+                onPressed: onSendPressed,
+              ),
             ),
-            CommonSecondaryButton(
-              text: 'Deposit',
-              icon: CommonIcons.plus,
-              onPressed: onDepositPressed,
+            Flexible(
+              child: CommonSecondaryButton(
+                text: 'Deposit',
+                icon: CommonIcons.plus,
+                onPressed: onDepositPressed,
+              ),
             ),
           ],
         ),
