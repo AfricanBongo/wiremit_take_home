@@ -133,7 +133,7 @@ class DashboardScreen extends StatelessWidget implements AutoRouteWrapper {
                           ? CommonDebitCardMini.skeleton()
                           : CommonDebitCardMini(
                               cardName:
-                                  'Wiremit ${userState.user.card.type.name[0].toUpperCase()}${userState.user.card.type.name.substring(1)}',
+                                  'Wiremit ${StringFormatter.capitalize(userState.user.card.type.name)}',
                               last4digits: userState.user.card.last4,
                               cardInWallet:
                                   settingsState is SettingsLoadSuccess

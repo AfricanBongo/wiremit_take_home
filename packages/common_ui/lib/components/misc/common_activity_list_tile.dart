@@ -37,7 +37,7 @@ class CommonActivityListTile extends StatelessWidget {
     if (_skeleton) return _buildSkeleton();
 
     final CommonChipStatus? trailingSubtitle;
-    final String statusLabel = activityStatus.name.substring(0, 1).toUpperCase() + activityStatus.name.substring(1);
+    final String statusLabel = StringFormatter.capitalize(activityStatus.name);
 
     if (activityStatus != ActivityStatus.paid) {
       trailingSubtitle = switch (activityStatus) {

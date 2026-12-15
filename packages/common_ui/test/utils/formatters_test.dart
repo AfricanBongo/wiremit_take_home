@@ -2,6 +2,30 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:common_ui/utils/formatters.dart';
 
 void main() {
+  group('StringFormatter', () {
+    test('capitalizes a lowercase word', () {
+      expect(StringFormatter.capitalize('visa'), 'Visa');
+    });
+
+    test('keeps an already capitalized word unchanged', () {
+      expect(StringFormatter.capitalize('Visa'), 'Visa');
+    });
+
+    test('capitalizes only the first letter, preserves the rest', () {
+      expect(StringFormatter.capitalize('mastercard'), 'Mastercard');
+      expect(StringFormatter.capitalize('hELLO'), 'HELLO');
+    });
+
+    test('returns empty string for empty input', () {
+      expect(StringFormatter.capitalize(''), '');
+    });
+
+    test('handles a single character', () {
+      expect(StringFormatter.capitalize('v'), 'V');
+      expect(StringFormatter.capitalize('V'), 'V');
+    });
+  });
+
   group('CurrencyFormatter', () {
     test('formats typical amount with thousands separator', () {
       expect(CurrencyFormatter.format(124050), 'USD 1,240.50');

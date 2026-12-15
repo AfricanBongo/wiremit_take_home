@@ -1,5 +1,13 @@
 import 'package:intl/intl.dart';
 
+class StringFormatter {
+  /// Capitalizes the first letter of a string: `visa` → `Visa`
+  static String capitalize(String value) {
+    if (value.isEmpty) return value;
+    return '${value[0].toUpperCase()}${value.substring(1)}';
+  }
+}
+
 class CurrencyFormatter {
   /// Formats an integer as `USD 1,240.50` or `-USD 1,240.50`.
   /// [amount] - The amount in cents
