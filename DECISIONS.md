@@ -101,3 +101,8 @@
 - Automate the creation of some components to follow the design system I created to speed up
   development
   and finish the flows.
+
+### 16/12/26 00:25AM
+
+- Golden test for CommonAmountDisplay caught two overflow bugs at 360px width (the minimum 
+phone width from the brief). Fixed by wrapping buttons and label text in Flexible.

@@ -1,5 +1,5 @@
 # AI Usage Log
-- OpenCode, Claude models and Copilot Auto-completion for boilerplate code generation
+- OpenCode, Claude models and Copilot Auto-completion for boilerplate code generation and wide refactors
 - Figma AI for screen creation automation
 
 Format:
@@ -19,3 +19,6 @@ Format:
 - Claude (OpenCode) — generated seeded `customer_data.json` with 1,000 activity records using Shona, Ndebele, Greek and British names.
 - Claude (OpenCode) — generated `CardModel`, `SettingsModel` and `UserModel` following the pattern I established in `ActivityItemModel`.
 - Claude (OpenCode) — rewrote `SettingsDaoSpImpl` to use `async*` stream so late subscribers always receive the current value before future updates.
+
+## Tests
+- Claude (OpenCode) — generated boilerplate for widget tests (dashboard screen and add-to-wallet flow) including mock setup with mocktail, and golden test for `CommonAmountDisplay` in light and dark themes.
