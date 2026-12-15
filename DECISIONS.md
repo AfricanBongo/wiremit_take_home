@@ -104,5 +104,11 @@
 
 ### 16/12/26 00:25AM
 
-- Golden test for CommonAmountDisplay caught two overflow bugs at 360px width (the minimum 
-phone width from the brief). Fixed by wrapping buttons and label text in Flexible.
+- Golden test for CommonAmountDisplay caught two overflow bugs at 360px width (the minimum
+  phone width from the brief). Fixed by wrapping buttons and label text in Flexible.
+
+### 16/12/26 00:49AM
+
+- Removed golden test images from being pushed to git as there was a 0.62% pixel diff which
+  indicates font rendering errors due to OS difference, i.e. Mac (my machine) vs Linux (workflow
+  machine), opting to have the images generated in the CI to solve this.

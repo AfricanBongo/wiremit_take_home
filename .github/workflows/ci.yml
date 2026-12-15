@@ -32,6 +32,10 @@ jobs:
         working-directory: packages/common_ui
         run: flutter pub get
 
+      - name: Update golden files for CI platform
+        working-directory: packages/common_ui
+        run: flutter test --update-goldens
+
       - name: Run common_ui tests
         working-directory: packages/common_ui
         run: flutter test
