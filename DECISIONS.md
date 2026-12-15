@@ -78,4 +78,26 @@
 ### 15/12/26 2:01PM
 
 - Use cubit for show card details feature since there is not a lot of overhead,
-BLoC usage would lead to unnecessary boilerplate code.
+  BLoC usage would lead to unnecessary boilerplate code.
+
+### 15/12/26 10:40PM
+
+- Prefer using cubits for business logic used in one screen only, less boilerplate code to deal with
+  in the end.
+
+### 15/12/26 11:02PM
+
+- Use dialogs for simulating adding card to wallet (s), this is simpler that simulating the full
+  AppleKit
+  or Google's similar, made this so that I can complete as much of the application as possible.
+
+### 15/12/26 11:31PM
+
+- Add new softer error colors so that there is visual consistency in terms of the tones with warning
+  and success colors.
+
+### 15/12/26 11:40PM
+
+- Automate the creation of some components to follow the design system I created to speed up
+  development
+  and finish the flows.
