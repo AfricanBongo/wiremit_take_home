@@ -5,6 +5,7 @@ import 'nav.gr.dart';
 class AppRouter extends RootStackRouter {
   @override
   List<AutoRoute> get routes => [
-    CupertinoRoute(page: DashboardRoute.page, initial: true)
+    CupertinoRoute(page: DashboardRoute.page, initial: true),
+    CupertinoRoute(page: CardDetailsRoute.page),
   ];
 }

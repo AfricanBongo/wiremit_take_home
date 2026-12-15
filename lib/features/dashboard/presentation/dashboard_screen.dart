@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wiremit_take_home/features/dashboard/bloc/settings_bloc.dart';
 import 'package:wiremit_take_home/features/dashboard/bloc/user_bloc.dart';
+import 'package:wiremit_take_home/routing/nav.gr.dart';
 import 'package:wiremit_take_home/utils/presentation/presentation_mappers.dart';
 
 import '../../../dependency_injection.dart';
@@ -70,6 +71,7 @@ class DashboardScreen extends StatelessWidget implements AutoRouteWrapper {
 
     return Scaffold(
       extendBodyBehindAppBar: true,
+      extendBody: true,
       appBar: isLoading
           ? CommonHomeAppBar.skeleton(parentContext: context)
           : CommonHomeAppBar(
@@ -117,7 +119,9 @@ class DashboardScreen extends StatelessWidget implements AutoRouteWrapper {
                             'Your card',
                             style: context.theme.textStyles.heading,
                           ),
-                          CommonPlainButton(text: 'Manage', onPressed: () {}),
+                          CommonPlainButton(text: 'Manage', onPressed: () {
+                            context.router.push(CardDetailsRoute(user: userState.user));
+                          }),
                         ],
                       )
                     else
@@ -126,8 +130,8 @@ class DashboardScreen extends StatelessWidget implements AutoRouteWrapper {
                     CommonSkeleton(
                       enabled: isLoading,
                       child: isLoading
-                          ? CommonBankCardMini.skeleton()
-                          : CommonBankCardMini(
+                          ? CommonDebitCardMini.skeleton()
+                          : CommonDebitCardMini(
                               cardName:
                                   'Wiremit ${userState.user.card.type.name[0].toUpperCase()}${userState.user.card.type.name.substring(1)}',
                               last4digits: userState.user.card.last4,
