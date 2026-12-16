@@ -161,7 +161,7 @@ The `ImageSecurityRepository` interface is abstract. The app only knows about `s
 
 - The activity list (1,000 items) uses `ListView.builder` with a fixed-extent delegate, so Flutter builds only the visible tiles plus a small buffer. Scrolling holds 60fps on both test devices.
 
-- I ran a DevTools frame trace in debug mode across a full navigation cycle (dashboard → card details → back → verify identity flow). The first few frames showed raster spikes up to 40ms, which I traced to shader warm-up during first paint, expected behavior in debug builds where `isProfileBuild: false` inflates timings 3-10×. Steady-state rendering settled to P50 build time of 3.73ms and P95 of 5.81ms. 96% of frames rendered under the 16ms threshold. No production jank.
+- I ran a DevTools frame trace in debug mode across a full navigation cycle (dashboard → card details → back → verify identity flow). The first few frames showed raster spikes up to 40ms, which I traced to shader warm-up during first paint, expected behavior in debug builds where `isProfileBuild: false` inflates timings 3-10×. Steady-state rendering settled to P50 build time of 3.73ms and P95 of 5.81ms. 96% of frames rendered under the 16ms threshold.
 
 | Startup Trace | Activity Scrolling Trace |
 |--------|------|
@@ -209,7 +209,7 @@ I built a custom design system from three sources, taking what each does best.
 
 - Jade green (`#2F6D2C` light primary, `#95D392` dark primary) chosen for Wiremit's fintech context: green signals financial trust and growth. The 11-stop scale from Tailwind's token model gives me a full spectrum for surfaces, borders, states, and text. Neutrals carry a slight warm tint (`#FDFFF7` base) to avoid the clinical feel of pure grey.
 
-I checked contrast in Figma using the Contrast Checker plugin. All text/background pairs meet WCAG AA (4.5:1 for body text, 3:1 for large text). Dark mode uses lighter green tones against `#10120A` backgrounds to maintain the same contrast ratios.
+- I checked contrast in Figma using the Contrast Checker plugin. All text/background pairs meet WCAG AA (4.5:1 for body text, 3:1 for large text). Dark mode uses lighter green tones against `#10120A` backgrounds to maintain the same contrast ratios.
 
 ### Principles Applied
 
