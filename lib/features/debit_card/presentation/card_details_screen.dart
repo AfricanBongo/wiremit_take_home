@@ -112,7 +112,9 @@ class _CardDetailsScreenState extends State<CardDetailsScreen>
                 if (verified) return SizedBox.shrink();
                 return Padding(
                   padding: EdgeInsets.only(top: CommonDimens.s3),
-                  child: CommonVerifyIdentityCard(onStartPressed: () {}),
+                  child: CommonVerifyIdentityCard(onStartPressed: () {
+                    context.router.push(const VerifyDocumentRoute());
+                  }),
                 );
               },
             ),

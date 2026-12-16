@@ -92,8 +92,8 @@ class DashboardScreen extends StatelessWidget implements AutoRouteWrapper {
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: CommonDimens.pScreen,
+                padding: const EdgeInsets.fromLTRB(
+                  CommonDimens.pScreen, CommonDimens.pScreen, CommonDimens.pScreen, CommonDimens.s0
                 ),
                 child: Column(
                   children: [
@@ -147,7 +147,11 @@ class DashboardScreen extends StatelessWidget implements AutoRouteWrapper {
                                   settingsState is SettingsLoadSuccess
                                   ? settingsState.settings.identityStatus !=
                                             IdentityStatus.verified
-                                        ? () {}
+                                        ? () {
+                                            context.router.push(
+                                              const VerifyDocumentRoute(),
+                                            );
+                                          }
                                         : null
                                   : null,
                             ),

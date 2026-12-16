@@ -89,7 +89,8 @@ class CommonDebitCardMini extends StatelessWidget {
             ],
           ),
 
-          if (onVerifyPressed != null) CommonVerifyIdentityCard(),
+          if (onVerifyPressed != null)
+            CommonVerifyIdentityCard(onStartPressed: onVerifyPressed),
         ],
       ),
     );
