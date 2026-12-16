@@ -228,29 +228,29 @@ I built a custom design system from three sources, taking what each does best.
 
 ### Designing for Trust
 
-1. Card numbers are masked by default and require biometric authentication to reveal, with a 30-second auto-hide. Card details hide when the app goes to the background or app switcher.
+1. **Dashboard:** Balance shows "Updated just now" with a refresh icon so users know the number is live, and the verify-identity alert sits inside the card container with a red shield icon, tying it to the card it unlocks rather than floating as a disconnected banner.
 
-2. In the identity flow, I explain camera permission before requesting it. If the user denies, a dialog explains why the camera matters and offers a path to settings. No dead ends. The review screen shows decrypted thumbnails of what gets submitted, with an explicit consent checkbox: "I confirm these photos are of me and agree to Wiremit checking them to verify my identity." An encryption notice below tells users their photos are encrypted on-device and deleted after submission.
+2. **Card Details:** The card renders as a near-realistic bank card (chip, gradient, Visa logo in standard positions) so the screen feels like the plastic in your pocket, and Freeze sits as the first action button with visual weight matching its security priority.
 
-3. Error messages say what went wrong and what to do next. "Liveness check timed out" explains the 30-second limit and advises better lighting. The wrong-OTP flow gives three attempts before locking, with a clear count of remaining tries.
+3. **Selfie Check:** Completed checks turn green with checkmarks so progress is visible during a tense flow, the face oval has a green arc for continuous "I see you" feedback, and "Good light, no glasses or hat" sets users up to pass before they can fail.
 
-### Deliberate Deviations
+4. **Error Messages:** say what went wrong and what to do next. "Liveness check timed out" explains the 30-second limit and advises better lighting. The wrong-OTP flow gives three attempts before locking, with a clear count of remaining tries.
 
-1. **Send and Deposit buttons on the dashboard**: The wireframe omits these. I added them because Wiremit is a remittance app, sending money is the core function. Placing these buttons prominently matches Wiremit's stated value of speed and convenience. Users can initiate their primary task from the first screen.
+### Deliberate Deviation
 
-2. **Verify identity alert moved into the card container**: The wireframe places this as a standalone banner. I moved it into the debit card section so it sits in visual proximity to the card it relates to (Gestalt principle of common region). Users understand the connection between verifying identity and unlocking card features without reading the label.
+**Send and Deposit buttons on the dashboard**: The wireframe omits these. I added them because Wiremit is a remittance app, sending money is the core function. Placing these buttons prominently matches Wiremit's stated value of speed and convenience. Users can initiate their primary task from the first screen.
 
 ### Apps I Aspire to Match
 
-**Wise** (formerly TransferWise): Straightforward flows, no unnecessary screens between intent and action. Their design system feels youthful without being playful, a tone that works for financial apps. Performance is tight: no jank on the transfer flow, and transaction details load with company logos and auto-categorization so users digest information at a glance. I borrowed their philosophy of minimizing screens-to-task-completion.
+1. [**Wise**](https://apps.apple.com/app/wise-ex-transferwise/id612261027) (formerly TransferWise): Straightforward flows, no unnecessary screens between intent and action. Their design system feels youthful without being playful, a tone that works for financial apps. Performance is tight: no jank on the transfer flow, and transaction details load with company logos and auto-categorization so users digest information at a glance. I borrowed their philosophy of minimizing screens-to-task-completion.
 
-**Kraken**: A crypto exchange that makes complex financial concepts approachable. Their trading screens present candlestick charts and order books with large, legible UI that beginners can parse. Buy and sell buttons stay visible on every screen. I took from this the idea of keeping core actions (Send, Deposit) on the dashboard at all times.
+2. [**Kraken**](https://apps.apple.com/app/kraken-buy-crypto-bitcoin/id1481947260): A crypto exchange that makes complex financial concepts approachable. Their trading screens present candlestick charts and order books with large, legible UI that beginners can parse. Buy and sell buttons stay visible on every screen. I took from this the idea of keeping core actions (Send, Deposit) on the dashboard at all times.
 
 ### Form vs Function Trade-offs
 
-- Used dialogs for the wallet provisioning flow instead of building full-screen PassKit/Google Pay simulations. The dialog approach delivers the complete flow (card summary → terms → OTP → progress → success) without the overhead of platform SDK integration that is out of scope for the brief. See [DECISIONS.md, 15/12/26 11:02PM](DECISIONS.md).
-- Activity list tiles show status chips only for non-success transactions (pending, failed, cancelled). Completed transactions display no chip. Removing the success chip reduces visual noise on a 1,000-item list where most transactions succeed. See [DECISIONS.md, 12/12/26 1:03PM](DECISIONS.md).
-- Used Cubits over Blocs for per-screen state in Flow B. Each screen (document capture, liveness check, review) has isolated state that maps to a linear flow. Cubits remove the event class boilerplate that Bloc requires, and each screen's state fits in a single class. See [DECISIONS.md, 16/12/26 01:40AM](DECISIONS.md).
+- **The debit card mimics a physical card**: chip, Wiremit branding, Visa logo, cardholder name and expiry in their real positions. A flat container with text would work, but it wouldn't feel like your card. I exported the card artwork as SVG from Figma, placed it in a Stack, and aligned the details on top. CustomPainter could do it too, but the SVG approach gave me pixel-accurate results without the overhead.
+- **Activity list tiles show status chips only for non-success transactions** (pending, failed, cancelled). Completed transactions display no chip. Removing the success chip reduces visual noise on a 1,000-item list where most transactions succeed. See [DECISIONS.md, 12/12/26 1:03PM](DECISIONS.md).
+- **Balance area uses a soft green surface card instead of a plain background**. The tinted surface looks polished and groups the balance section visually, but it reduces contrast between the card and the page background. I traded contrast for visual cohesion because the balance text itself (dark on light green) still passes AA.
 
 ---
 
