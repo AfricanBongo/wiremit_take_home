@@ -17,7 +17,7 @@
 
 ## Showcase
 
-| Dashboard | Dashboard (Dark Mode) | Card Details | Selfie Check |
+| Dashboard | Dashboard - Dark | Card Details | Selfie Check |
 |:---------:|:----------:|:----------:|:---------------:|
 | <img src="docs/screenshots/dashboard.png" alt="Dashboard" height="400"> | <img src="docs/screenshots/dashboard-dark.png" alt="Dashboard - Dark Mode" height="400"> | <img src="docs/screenshots/card-details.png" alt="Card Details" height="400"> | <img src="docs/screenshots/selfie-check.png" alt="Selfie Check" height="400"> |
 
