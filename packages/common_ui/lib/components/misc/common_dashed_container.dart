@@ -10,6 +10,7 @@ class CommonDashedContainer extends StatelessWidget {
   final Widget? trailing;
   final double? height;
   final double? maxWidth;
+  final EdgeInsets? padding;
 
   const CommonDashedContainer({
     super.key,
@@ -18,13 +19,14 @@ class CommonDashedContainer extends StatelessWidget {
     this.trailing,
     this.height,
     this.maxWidth,
+    this.padding
   });
 
   @override
   Widget build(BuildContext context) {
     Widget container = Container(
       height: height,
-      padding: EdgeInsets.symmetric(horizontal: CommonDimens.s3),
+      padding: padding ?? EdgeInsets.symmetric(horizontal: CommonDimens.s3),
       decoration: BoxDecoration(
         border: CommonDashedBoxBorder(
           color: context.theme.colors.border,
