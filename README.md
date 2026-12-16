@@ -19,7 +19,7 @@
 
 | Dashboard | Dashboard (Dark Mode) | Card Details | Selfie Check |
 |:---------:|:----------:|:----------:|:---------------:|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Dashboard - Dark Mode](docs/screenshots/dashboard-dark.png) | ![Card Details](docs/screenshots/card-details.png) | ![Selfie Check](docs/screenshots/selfie-check.png) |
+| <img src="docs/screenshots/dashboard.png" alt="Dashboard" height="400"> | <img src="docs/screenshots/dashboard-dark.png" alt="Dashboard - Dark Mode" height="400"> | <img src="docs/screenshots/card-details.png" alt="Card Details" height="400"> | <img src="docs/screenshots/selfie-check.png" alt="Selfie Check" height="400"> |
 
 ---
 
@@ -81,10 +81,17 @@ CI runs analysis, code generation, golden file updates (for the CI platform), an
 
 The debug switches are the icon buttons in the top-right corner of the screen. They toggle error states for the dashboard loading and liveness check failure.
 
-![Debug Switches](docs/screenshots/debug-mode.png)
+<img src="docs/screenshots/debug-mode.png" alt="Debug Switches" height="200">
 
 - **Dashboard debug switch**: Forces the data load to fail so you can see the error state and retry.
 - **Liveness debug switch**: Makes the next liveness check fail immediately so you can see the failure screen and retry flow.
+
+
+### In-app gallery
+
+> [!IMPORTANT]
+> **Component gallery**: Tap the **Profile** tab in the bottom navigation bar to open the in-app component gallery showing each design system component in its states.
+
 
 ---
 
