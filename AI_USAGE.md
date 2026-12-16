@@ -1,6 +1,6 @@
 # AI Usage Log
 
-- OpenCode, Claude models and Copilot Auto-completion for boilerplate code generation and wide
+- GPT and Claude models, Copilot Auto-completion, all for boilerplate code generation and wide
   refactors
 - Figma AI for screen creation automation
 
@@ -48,3 +48,6 @@ Format:
 - Claude (OpenCode) — generated boilerplate and did refactoring for verify document, liveness check, and review & submit
   screens, including camera lifecycle management, permission handling, and navigation wiring between
   screens.
+
+# Documentation
+- Claude (OpenCode) - restructured the list of packages used in README.md into a neater table
