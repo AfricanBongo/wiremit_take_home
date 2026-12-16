@@ -112,3 +112,9 @@
 - Removed golden test images from being pushed to git as there was a 0.62% pixel diff which
   indicates font rendering errors due to OS difference, i.e. Mac (my machine) vs Linux (workflow
   machine), opting to have the images generated in the CI to solve this.
+
+### 16/12/26 01:40AM
+
+- Using Cubits for business logic for each screen in Flow B because if I choose an overarching Bloc
+I will end up having a nightmare with managing all the states, and a Bloc for each screen would end
+up being overkill.
