@@ -36,142 +36,153 @@ class AddToWalletScreen extends StatelessWidget implements AutoRouteWrapper {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            CommonDebitCardMini(
-              title:
-                  'Wiremit ${StringFormatter.capitalize(card.type.name)} •••• ${card.last4}',
-              subtitle: '${user.fullName} • Expires ${card.formattedExpiry}',
-              onVerifyPressed: null,
-            ),
-
-            SizedBox(height: CommonDimens.s6),
-
-            Text(
-              'Confirm it\'s you',
-              style: context.theme.textStyles.title.copyWith(
-                color: context.theme.colors.textPrimary,
-              ),
-            ),
-
-            SizedBox(height: CommonDimens.s1),
-
-            Text(
-              'We sent a 6-digit code to ${user.maskedPhone}',
-              style: context.theme.textStyles.body1.copyWith(
-                color: context.theme.colors.textSecondary,
-              ),
-            ),
-
-            SizedBox(height: CommonDimens.s6),
-
-            BlocListener<OtpVerificationCubit, OtpVerificationState>(
-              listenWhen: (prev, curr) =>
-                  curr.status is OtpVerificationFailure &&
-                  prev.status is! OtpVerificationFailure,
-              listener: (context, state) {
-                final failure = state.status as OtpVerificationFailure;
-                if (failure.isBlocked) {
-                  final walletName = Platform.isIOS
-                      ? 'Apple Wallet'
-                      : 'Google Wallet';
-                  CommonIncorrectPinDialog.show(
-                    context,
-                    walletName: walletName,
-                    onDismiss: () {
-                      context.router.popUntilRouteWithName(
-                        CardDetailsRoute.name,
-                      );
-                    },
-                  );
-                }
-              },
-              child: BlocBuilder<OtpVerificationCubit, OtpVerificationState>(
-                builder: (context, state) {
-                  return CommonPinput(
-                    enabled:
-                        state.status is OtpVerificationInitial ||
-                        state.status is OtpVerificationFailure,
-                    hasError: state.status is OtpVerificationFailure,
-                    isSuccess: state.status is OtpVerificationSuccess,
-                    errorMessage: state.status is OtpVerificationFailure
-                        ? 'Pin entered is invalid, try again'
-                        : null,
-                    onCompleted: (value) {
-                      context.read<OtpVerificationCubit>().verify(value);
-                    },
-                  );
-                },
-              ),
-            ),
-
-            SizedBox(height: CommonDimens.s4),
-
-            BlocBuilder<OtpVerificationCubit, OtpVerificationState>(
-              builder: (context, state) {
-                if (state.status is OtpVerificationSuccess) {
-                  return SizedBox.shrink();
-                }
-                final isVerifying = state.status is OtpVerificationInProgress;
-                final text = isVerifying
-                    ? 'Verifying'
-                    : state.canResend
-                    ? 'Resend code'
-                    : 'Resend code in ${TimerFormatter.formatSeconds(state.timeLeftInS)}';
-                return CommonSecondaryButton(
-                  text: text,
-                  onPressed: state.canResend && !isVerifying
-                      ? () => context.read<OtpVerificationCubit>().resend()
-                      : null,
-                );
-              },
-            ),
-
-            SizedBox(height: CommonDimens.s10),
-
-            BlocBuilder<OtpVerificationCubit, OtpVerificationState>(
-              builder: (context, state) {
-                return CommonCheckbox(
-                  state: state.agreedToTerms,
-                  onStateChanged: (value) {
-                    context.read<OtpVerificationCubit>().updateTerms(value);
-                  },
-                  text: Text.rich(
-                    TextSpan(
-                      text: 'I agree to the ',
-                      style: context.theme.textStyles.body1.copyWith(),
-                      children: [
-                        TextSpan(
-                          text: 'card terms for digital wallets',
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () => showWalletTermsDialog(context),
-                          style: context.theme.textStyles.body1.copyWith(
-                            color: context.theme.colors.primary,
-                            decoration: TextDecoration.underline,
-                          ),
-                        ),
-                      ],
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    CommonDebitCardMini(
+                      title:
+                          'Wiremit ${StringFormatter.capitalize(card.type.name)} •••• ${card.last4}',
+                      subtitle:
+                          '${user.fullName} • Expires ${card.formattedExpiry}',
+                      onVerifyPressed: null,
                     ),
-                    softWrap: true,
-                  ),
-                );
-              },
+                    SizedBox(height: CommonDimens.s6),
+                    Text(
+                      'Confirm it\'s you',
+                      style: context.theme.textStyles.title.copyWith(
+                        color: context.theme.colors.textPrimary,
+                      ),
+                    ),
+                    SizedBox(height: CommonDimens.s1),
+                    Text(
+                      'We sent a 6-digit code to ${user.maskedPhone}',
+                      style: context.theme.textStyles.body1.copyWith(
+                        color: context.theme.colors.textSecondary,
+                      ),
+                    ),
+                    SizedBox(height: CommonDimens.s6),
+                    BlocListener<OtpVerificationCubit, OtpVerificationState>(
+                      listenWhen: (prev, curr) =>
+                          curr.status is OtpVerificationFailure &&
+                          prev.status is! OtpVerificationFailure,
+                      listener: (context, state) {
+                        final failure =
+                            state.status as OtpVerificationFailure;
+                        if (failure.isBlocked) {
+                          final walletName = Platform.isIOS
+                              ? 'Apple Wallet'
+                              : 'Google Wallet';
+                          CommonIncorrectPinDialog.show(
+                            context,
+                            walletName: walletName,
+                            onDismiss: () {
+                              context.router.popUntilRouteWithName(
+                                CardDetailsRoute.name,
+                              );
+                            },
+                          );
+                        }
+                      },
+                      child: BlocBuilder<OtpVerificationCubit,
+                          OtpVerificationState>(
+                        builder: (context, state) {
+                          return CommonPinput(
+                            enabled: state.status is OtpVerificationInitial ||
+                                state.status is OtpVerificationFailure,
+                            hasError:
+                                state.status is OtpVerificationFailure,
+                            isSuccess:
+                                state.status is OtpVerificationSuccess,
+                            errorMessage:
+                                state.status is OtpVerificationFailure
+                                    ? 'Pin entered is invalid, try again'
+                                    : null,
+                            onCompleted: (value) {
+                              context
+                                  .read<OtpVerificationCubit>()
+                                  .verify(value);
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                    SizedBox(height: CommonDimens.s4),
+                    BlocBuilder<OtpVerificationCubit, OtpVerificationState>(
+                      builder: (context, state) {
+                        if (state.status is OtpVerificationSuccess) {
+                          return SizedBox.shrink();
+                        }
+                        final isVerifying =
+                            state.status is OtpVerificationInProgress;
+                        final text = isVerifying
+                            ? 'Verifying'
+                            : state.canResend
+                                ? 'Resend code'
+                                : 'Resend code in ${TimerFormatter.formatSeconds(state.timeLeftInS)}';
+                        return CommonSecondaryButton(
+                          text: text,
+                          onPressed: state.canResend && !isVerifying
+                              ? () =>
+                                  context.read<OtpVerificationCubit>().resend()
+                              : null,
+                        );
+                      },
+                    ),
+                    SizedBox(height: CommonDimens.s10),
+                    BlocBuilder<OtpVerificationCubit, OtpVerificationState>(
+                      builder: (context, state) {
+                        return CommonCheckbox(
+                          state: state.agreedToTerms,
+                          onStateChanged: (value) {
+                            context
+                                .read<OtpVerificationCubit>()
+                                .updateTerms(value);
+                          },
+                          text: Text.rich(
+                            TextSpan(
+                              text: 'I agree to the ',
+                              style:
+                                  context.theme.textStyles.body1.copyWith(),
+                              children: [
+                                TextSpan(
+                                  text: 'card terms for digital wallets',
+                                  recognizer: TapGestureRecognizer()
+                                    ..onTap =
+                                        () => showWalletTermsDialog(context),
+                                  style: context.theme.textStyles.body1
+                                      .copyWith(
+                                    color: context.theme.colors.primary,
+                                    decoration: TextDecoration.underline,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            softWrap: true,
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
             ),
 
-            Spacer(),
-
+            // Pinned at the bottom
+            SizedBox(height: CommonDimens.s4),
             BlocBuilder<OtpVerificationCubit, OtpVerificationState>(
               builder: (context, state) {
-                final enabled =
-                    state.status is OtpVerificationSuccess &&
+                final enabled = state.status is OtpVerificationSuccess &&
                     state.agreedToTerms;
                 return CommonPrimaryButton(
                   text: 'Verify and add card',
-                  onPressed: enabled ? () => _addCardToWallet(context) : null,
+                  onPressed:
+                      enabled ? () => _addCardToWallet(context) : null,
                 );
               },
             ),
-
             SizedBox(height: CommonDimens.s2),
-
             CommonPlainButton(
               text: 'Cancel',
               onPressed: () => context.router.maybePop(),
