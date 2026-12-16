@@ -214,6 +214,8 @@ I built a custom design system from three sources, taking what each does best.
 
 ### Palette
 
+![Palette](docs/screenshots/palette.png)
+
 - Jade green (`#2F6D2C` light primary, `#95D392` dark primary) chosen for Wiremit's fintech context: green signals financial trust and growth. The 11-stop scale from Tailwind's token model gives me a full spectrum for surfaces, borders, states, and text. Neutrals carry a slight warm tint (`#FDFFF7` base) to avoid the clinical feel of pure grey.
 
 - I checked contrast in Figma using the Contrast Checker plugin. All text/background pairs meet WCAG AA (4.5:1 for body text, 3:1 for large text). Dark mode uses lighter green tones against `#10120A` backgrounds to maintain the same contrast ratios.
