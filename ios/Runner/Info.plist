@@ -53,6 +53,12 @@
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Wiremit needs camera access to photograph your identity document and complete the selfie check.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Wiremit needs photo library access so you can upload an identity document.</string>
+	<key>NSMicrophoneUsageDescription</key>
+    <string>Wiremit needs microphone access to verify your identity document and complete the selfie check.</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
