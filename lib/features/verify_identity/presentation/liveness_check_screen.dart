@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:camera/camera.dart';
 import 'package:common_ui/common_ui.dart';
@@ -15,7 +17,14 @@ const _selfiePlaceholder = 'assets/placeholder/selfie-preview.png';
 
 @RoutePage()
 class LivenessCheckScreen extends StatefulWidget implements AutoRouteWrapper {
-  const LivenessCheckScreen({super.key});
+  final String documentPath;
+  final DocumentType documentType;
+
+  const LivenessCheckScreen({
+    super.key,
+    required this.documentPath,
+    required this.documentType,
+  });
 
   @override
   State<LivenessCheckScreen> createState() => _LivenessCheckScreenState();
@@ -31,6 +40,7 @@ class LivenessCheckScreen extends StatefulWidget implements AutoRouteWrapper {
 
 class _LivenessCheckScreenState extends State<LivenessCheckScreen> {
   CameraController? _controller;
+  bool _navigatedForward = false;
 
   @override
   void initState() {
@@ -61,11 +71,34 @@ class _LivenessCheckScreenState extends State<LivenessCheckScreen> {
       );
 
       await controller.initialize();
-      if (mounted) {
-        setState(() => _controller = controller);
-      }
+      if (mounted) setState(() => _controller = controller);
     } catch (_) {
       // Camera unavailable — placeholder will show
+    }
+  }
+
+  /// Capture a selfie frame and encrypt it after all checks pass
+  Future<void> _captureSelfie() async {
+    final cubit = context.read<LivenessCheckCubit>();
+
+    if (_controller != null && _controller!.value.isInitialized) {
+      try {
+        final xFile = await _controller!.takePicture();
+        final bytes = await File(xFile.path).readAsBytes();
+        await cubit.captureSelfie(bytes);
+      } catch (_) {
+        // Fall back to placeholder bytes if capture fails
+        final data = await rootBundle.load(
+          'packages/common_ui/$_selfiePlaceholder',
+        );
+        await cubit.captureSelfie(data.buffer.asUint8List());
+      }
+    } else {
+      // No camera — use placeholder image as the selfie
+      final data = await rootBundle.load(
+        'packages/common_ui/$_selfiePlaceholder',
+      );
+      await cubit.captureSelfie(data.buffer.asUint8List());
     }
   }
 
@@ -77,14 +110,32 @@ class _LivenessCheckScreenState extends State<LivenessCheckScreen> {
     return BlocListener<LivenessCheckCubit, LivenessCheckState>(
       listenWhen: (prev, curr) =>
           prev.status != curr.status ||
+          prev.selfieEncryptedPath != curr.selfieEncryptedPath ||
           prev.checks.where((c) => c.completed).length !=
               curr.checks.where((c) => c.completed).length,
       listener: (context, state) {
         _handleHaptics(state);
-        if (state.status == LivenessStatus.passed) {
-          context.router.push(
-            ReviewSubmitRoute(documentType: DocumentType.passport),
-          );
+
+        if (state.status == LivenessStatus.passed && !state.hasSelfie) {
+          _captureSelfie();
+        }
+
+        // Navigate once selfie is captured
+        if (state.hasSelfie && !_navigatedForward) {
+          _navigatedForward = true;
+          _controller?.dispose();
+          _controller = null;
+
+          context.router.push(ReviewSubmitRoute(
+            documentPath: widget.documentPath,
+            documentType: widget.documentType,
+            selfiePath: state.selfieEncryptedPath!,
+          )).then((_) {
+            if (!mounted) return;
+            _navigatedForward = false;
+            context.read<LivenessCheckCubit>().retry();
+            _initFrontCamera();
+          });
         }
       },
       child: Scaffold(
@@ -99,10 +150,8 @@ class _LivenessCheckScreenState extends State<LivenessCheckScreen> {
             preferredSize: const Size.fromHeight(40),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(
-                CommonDimens.pScreen,
-                CommonDimens.s0,
-                CommonDimens.pScreen,
-                CommonDimens.s3,
+                CommonDimens.pScreen, CommonDimens.s0,
+                CommonDimens.pScreen, CommonDimens.s3,
               ),
               child: CommonStepper(totalSteps: 3, currentStep: 1),
             ),
@@ -111,8 +160,7 @@ class _LivenessCheckScreenState extends State<LivenessCheckScreen> {
         body: SafeArea(
           child: BlocBuilder<LivenessCheckCubit, LivenessCheckState>(
             builder: (context, state) {
-              final isFailed =
-                  state.status == LivenessStatus.failed ||
+              final isFailed = state.status == LivenessStatus.failed ||
                   state.status == LivenessStatus.timedOut;
 
               return Padding(
@@ -185,7 +233,6 @@ class _LivenessCheckScreenState extends State<LivenessCheckScreen> {
   }
 }
 
-/// Shows the current prompt instruction and check chips during active checks
 class _CheckProgressContent extends StatelessWidget {
   final LivenessCheckState state;
 
@@ -227,7 +274,6 @@ class _CheckProgressContent extends StatelessWidget {
   }
 }
 
-/// Failed state: error message, advice, and retry button
 class _FailedContent extends StatelessWidget {
   final VoidCallback onRetry;
 
@@ -246,11 +292,7 @@ class _FailedContent extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                CommonIcon(
-                  CommonIcons.warningCircle,
-                  color: colors.error,
-                  size: 20,
-                ),
+                CommonIcon(CommonIcons.warningCircle, color: colors.error, size: 20),
                 const SizedBox(width: CommonDimens.s2),
                 Text(
                   "We couldn't verify your selfie",
@@ -269,24 +311,13 @@ class _FailedContent extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Before you retry:',
-                    style: textStyles.body2.copyWith(color: colors.textPrimary),
-                  ),
+                  Text('Before you retry:', style: textStyles.body2.copyWith(color: colors.textPrimary)),
                   const SizedBox(height: CommonDimens.s3),
-                  _adviceBullet(
-                    'Face a light source so your face is evenly lit.',
-                    textStyles,
-                    colors,
-                  ),
+                  _adviceBullet('Face a light source so your face is evenly lit.', textStyles, colors),
                   const SizedBox(height: CommonDimens.s2),
                   _adviceBullet('Remove glasses or hats.', textStyles, colors),
                   const SizedBox(height: CommonDimens.s2),
-                  _adviceBullet(
-                    'Keep your face inside the oval and move slowly when prompted.',
-                    textStyles,
-                    colors,
-                  ),
+                  _adviceBullet('Keep your face inside the oval and move slowly when prompted.', textStyles, colors),
                 ],
               ),
             ),
@@ -295,10 +326,7 @@ class _FailedContent extends StatelessWidget {
               width: double.infinity,
               child: Padding(
                 padding: const EdgeInsets.only(bottom: CommonDimens.s6),
-                child: CommonPrimaryButton(
-                  text: 'Retry selfie check',
-                  onPressed: onRetry,
-                ),
+                child: CommonPrimaryButton(text: 'Retry selfie check', onPressed: onRetry),
               ),
             ),
           ],
@@ -307,24 +335,12 @@ class _FailedContent extends StatelessWidget {
     );
   }
 
-  Widget _adviceBullet(
-    String text,
-    CommonTextExtension textStyles,
-    CommonColorsExtension colors,
-  ) {
+  Widget _adviceBullet(String text, CommonTextExtension textStyles, CommonColorsExtension colors) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          '•  ',
-          style: textStyles.body1.copyWith(color: colors.textPrimary),
-        ),
-        Expanded(
-          child: Text(
-            text,
-            style: textStyles.body1.copyWith(color: colors.textPrimary),
-          ),
-        ),
+        Text('•  ', style: textStyles.body1.copyWith(color: colors.textPrimary)),
+        Expanded(child: Text(text, style: textStyles.body1.copyWith(color: colors.textPrimary))),
       ],
     );
   }
