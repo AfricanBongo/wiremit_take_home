@@ -11,5 +11,6 @@ class AppRouter extends RootStackRouter {
     CupertinoRoute(page: VerifyDocumentRoute.page),
     CupertinoRoute(page: LivenessCheckRoute.page),
     CupertinoRoute(page: ReviewSubmitRoute.page),
+    CupertinoRoute(page: ComponentGalleryRoute.page),
   ];
 }
