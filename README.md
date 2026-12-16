@@ -214,7 +214,7 @@ I built a custom design system from three sources, taking what each does best.
 
 ### Palette
 
-![Palette](docs/screenshots/palette.png)
+![Palette](docs/screenshots/palett.png)
 
 - Jade green (`#2F6D2C` light primary, `#95D392` dark primary) chosen for Wiremit's fintech context: green signals financial trust and growth. The 11-stop scale from Tailwind's token model gives me a full spectrum for surfaces, borders, states, and text. Neutrals carry a slight warm tint (`#FDFFF7` base) to avoid the clinical feel of pure grey.
 
