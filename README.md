@@ -43,7 +43,7 @@
 
 ```bash
 # Clone and install
-git clone <repo-url>
+git clone https://github.com/AfricanBongo/wiremit_take_home/
 cd wiremit_take_home
 flutter pub get
 
@@ -99,7 +99,7 @@ The debug switches are the icon buttons in the top-right corner of the screen. T
 
 ### Design-First Approach
 
-I designed high-fidelity screens in Figma before writing code. Having visual targets up front meant fewer decisions during implementation and tighter adherence to the design system. The Figma file covers light and dark variants, component states, and the two undrawn screens (Card Added, Liveness Failed). I designed those screens myself, but I did use AI to generate components for according to my design system to speed up the design process. I used the high fidelity screens as reference during development, making minor UI tweaks in developmen here and there due to how rendering on actual devices is unlike a canvas.
+I designed high-fidelity screens in Figma before writing code. Having visual targets up front meant fewer decisions during implementation and tighter adherence to the design system. The Figma file covers light and dark variants, component states, and the two undrawn screens (Card Added, Liveness Failed). I designed those screens myself, but I did use AI to generate components according to my design system to speed up the design process. I used the high fidelity screens as reference during development, making minor UI tweaks in developmetn here and there due to how rendering on actual devices is unlike a canvas.
 
 ### Data Flow
 
