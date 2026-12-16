@@ -23,7 +23,11 @@ class DashboardScreen extends StatelessWidget implements AutoRouteWrapper {
 
     if (userState is UserLoadFailure) {
       return Scaffold(
-        bottomNavigationBar: CommonNavBar(),
+        bottomNavigationBar: CommonNavBar(
+          onTap: (index) {
+            if (index == 3) context.router.push(const ComponentGalleryRoute());
+          },
+        ),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -85,7 +89,11 @@ class DashboardScreen extends StatelessWidget implements AutoRouteWrapper {
                 context.read<UserBloc>().add(UserFailureForced());
               },
             ),
-      bottomNavigationBar: CommonNavBar(),
+      bottomNavigationBar: CommonNavBar(
+        onTap: (index) {
+          if (index == 3) context.router.push(const ComponentGalleryRoute());
+        },
+      ),
       body: SafeArea(
         maintainBottomViewPadding: true,
         child: CustomScrollView(
