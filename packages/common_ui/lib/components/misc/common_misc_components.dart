@@ -7,3 +7,6 @@ export 'common_wallet_provisioning_dialog.dart';
 export 'common_incorrect_pin_dialog.dart';
 export 'common_dashed_container.dart';
 export 'common_verify_identity_card.dart';
+export 'common_stepper.dart';
+export 'common_segmented_control.dart';
+export 'common_photo_review_card.dart';

@@ -7,6 +7,9 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final Widget? leading;
 
+  /// Optional widget shown below the app bar title, e.g. a stepper
+  final PreferredSizeWidget? bottom;
+
   /// Callback to call when back button is pressed
   /// This is disregarded if [leading] is not null.
   final VoidCallback? onBackPressed;
@@ -19,12 +22,16 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
     super.key,
     required this.title,
     this.leading,
+    this.bottom,
     this.onBackPressed,
     this.onDebugPressed,
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(60);
+  Size get preferredSize {
+    final bottomHeight = bottom?.preferredSize.height ?? 0;
+    return Size.fromHeight(60 + bottomHeight);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +42,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
       surfaceTintColor: Colors.transparent,
       flexibleSpace: ClipRect(
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(color: Colors.transparent),
         ),
       ),
@@ -47,12 +54,16 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
       // The text is automatically styled using the themes we set in common_theme.dart
       title: Text(title),
       centerTitle: false,
+      bottom: bottom,
       actions: [
         if (onDebugPressed != null)
           CommonSecondaryButton.icon(
             icon: CommonIcons.bugBeetle,
+            size: CommonButtonSize.small,
             onPressed: onDebugPressed,
           ),
+
+        SizedBox(width: CommonDimens.pScreen,)
       ],
     );
   }
