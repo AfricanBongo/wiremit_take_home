@@ -56,7 +56,16 @@ class LivenessCheckCubit extends Cubit<LivenessCheckState> {
   }
 
   void toggleDebugFailure() {
-    emit(state.copyWith(debugForceFailure: !state.debugForceFailure));
+    if (!state.debugForceFailure) {
+      // Turning debug on — immediately fail the current check
+      _cancelTimers();
+      emit(state.copyWith(
+        debugForceFailure: true,
+        status: LivenessStatus.failed,
+      ));
+    } else {
+      emit(state.copyWith(debugForceFailure: false));
+    }
   }
 
   /// Encrypt the selfie frame after all checks pass
